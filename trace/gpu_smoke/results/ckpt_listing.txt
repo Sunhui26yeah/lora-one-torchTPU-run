@@ -1,0 +1,19 @@
+code/results/xxx_mrpc/lora-one-mrpc/42/checkpoint-114/README.md
+code/results/xxx_mrpc/lora-one-mrpc/42/checkpoint-114/adapter_config.json
+code/results/xxx_mrpc/lora-one-mrpc/42/checkpoint-114/adapter_model.safetensors
+code/results/xxx_mrpc/lora-one-mrpc/42/checkpoint-114/optimizer.pt
+code/results/xxx_mrpc/lora-one-mrpc/42/checkpoint-114/rng_state.pth
+code/results/xxx_mrpc/lora-one-mrpc/42/checkpoint-114/scheduler.pt
+code/results/xxx_mrpc/lora-one-mrpc/42/checkpoint-114/trainer_state.json
+code/results/xxx_mrpc/lora-one-mrpc/42/checkpoint-114/training_args.bin
+code/safe_results/xxx_mrpc/lora-one-mrpc/42/final_checkpoint/README.md
+code/safe_results/xxx_mrpc/lora-one-mrpc/42/final_checkpoint/adapter_config.json
+code/safe_results/xxx_mrpc/lora-one-mrpc/42/final_checkpoint/adapter_model.safetensors
+-rw-rw-r-- 1 huisun huisun 4810 Dec 28 03:33 code/multirun/2026-12-28/03-33-57/multirun.yaml
+
+code/multirun/2026-12-28/03-33-57/0:
+total 16
+drwxrwxr-x 3 huisun huisun 4096 Dec 28 03:33 .
+drwxrwxr-x 3 huisun huisun 4096 Dec 28 03:33 ..
+drwxrwxr-x 2 huisun huisun 4096 Dec 28 03:33 .hydra
+-rw-rw-r-- 1 huisun huisun 1672 Dec 28 03:35 run_exp.log

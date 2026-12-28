@@ -1,0 +1,20 @@
+{
+ "source": "trainer_state.json",
+ "num_steps": 114,
+ "num_evals": 1,
+ "step1_loss": 2.3484,
+ "mean_train_loss": 1.2231026315789473,
+ "nonfinite_losses": 0,
+ "final_eval_loss": 0.2987348437309265,
+ "final_eval_accuracy": 0.7352941176470589,
+ "final_eval_step": 114,
+ "train_summary": {
+  "train_runtime": 38.6787,
+  "train_samples_per_second": 93.884,
+  "train_steps_per_second": 2.947,
+  "train_loss": 1.2231011585446827,
+  "epoch": 0.99
+ },
+ "adapter_checkpoint_saved": true,
+ "trainer_checkpoint_saved": true
+}

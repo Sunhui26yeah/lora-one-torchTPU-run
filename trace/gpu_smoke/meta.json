@@ -1,0 +1,9 @@
+{
+ "run": "gpu_smoke",
+ "host": "issta-g2 (1x NVIDIA L4)",
+ "code_sha": "c918477 (original code)",
+ "start_utc": "2026-12-28T03:33:53Z",
+ "end_utc": "2026-12-28T03:35:12Z",
+ "exit_code": 0,
+ "note": "retry with model.epochs=0.99; the first try (epochs=0.5, eval_epochs=0.5, 03:27:12-03:28:12Z) crashed at checkpoint rotation, see [E8] #9"
+}

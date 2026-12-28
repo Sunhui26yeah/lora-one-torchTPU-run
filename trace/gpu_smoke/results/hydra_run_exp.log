@@ -1,0 +1,49 @@
+[2026-12-28 03:33:58,239][__main__][INFO] - dry_run: false
+wandb:
+  project: xxx
+  name: lora-one-mrpc
+  entity: xxx
+model:
+  name: t5-base
+  type: ConditionalGeneration
+  epochs: 0.99
+  per_device_batch_size: 32
+  real_batch_size: 32
+  bf16: false
+  eval_epochs: 1
+  early_stopping_patience: 5
+  max_length: 128
+  logging_steps: 1
+  learning_rate: 0.0001
+  saving: false
+  weight_decay: 0.0
+init:
+  mode: gradient
+  bsz: 1
+  iters: 8
+  direction: LoRA-One
+  max_length: 128
+  dtype: fp32
+  scale: stable
+  stable_gamma: 64
+peft:
+  use_peft: true
+  lora_r: 8
+  lora_relative_r: null
+  lora_target_modules: all
+  train_embeddings: false
+  use_rslora: true
+  use_loraplus: false
+  loraplus_lr_ratio: 16
+  lora_alpha: 16
+  lora_dropout: 0.0
+dataset_name: mrpc
+seed: 42
+
+[2026-12-28 03:34:00,231][data][INFO] - Cached data for load_mrpc
+[2026-12-28 03:34:00,443][accelerate.utils.modeling][INFO] - We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+[2026-12-28 03:34:01,479][__main__][INFO] - Estimating gradient
+[2026-12-28 03:34:29,245][__main__][INFO] - {'trainable_params': 3244032, 'orig_params': 222903552, 'all_params': 226147584, 'trainable_ratio': 0.014344756387050326, 'param_ratio': 0.014553523130936918}
+[2026-12-28 03:34:29,259][utils][INFO] - Begin training using Seq2SeqTrainer
+[2026-12-28 03:35:08,191][__main__][INFO] - Saving model to results/xxx_mrpc/lora-one-mrpc/42/merged_checkpoint
+[2026-12-28 03:35:08,304][__main__][INFO] - Saving safe adapters to safe_results/xxx_mrpc/lora-one-mrpc/42/final_checkpoint for copies

@@ -1,0 +1,46 @@
+===== occurrence 1 at 2026-12-28T03:22:57Z =====
+=== 2026-12-28T03:21:35Z STEP: nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+name, memory.total [MiB], driver_version
+NVIDIA L4, 23034 MiB, 580.196.07
+=== 2026-12-28T03:21:35Z EXIT 0: nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+=== 2026-12-28T03:21:35Z STEP: python3 --version; df -h / | tail -1
+Python 3.10.12
+/dev/root       146G   41G  105G  28% /
+=== 2026-12-28T03:21:35Z EXIT 0: python3 --version; df -h / | tail -1
+=== 2026-12-28T03:21:35Z STEP: test -x ~/.local/bin/uv || (curl -LsSf https://astral.sh/uv/install.sh | sh)
+=== 2026-12-28T03:21:35Z EXIT 0: test -x ~/.local/bin/uv || (curl -LsSf https://astral.sh/uv/install.sh | sh)
+=== 2026-12-28T03:21:35Z STEP: rm -rf ~/lora-one && git clone -q https://github.com/Sunhui26yeah/lora-one-torchTPU-run ~/lora-one && git -C ~/lora-one log --oneline -1
+c918477 1. Original code: https://github.com/YuanheZ/LoRA-One @ b797a10dcb818e9553b57fa060baa7b00df4484d
+=== 2026-12-28T03:21:35Z EXIT 0: rm -rf ~/lora-one && git clone -q https://github.com/Sunhui26yeah/lora-one-torchTPU-run ~/lora-one && git -C ~/lora-one log --oneline -1
+=== 2026-12-28T03:21:35Z STEP: rm -rf ~/venv_lora_gpu && ~/.local/bin/uv venv --python 3.11 ~/venv_lora_gpu
+Using CPython 3.11.18
+Creating virtual environment at: venv_lora_gpu
+Activate with: source venv_lora_gpu/bin/activate
+=== 2026-12-28T03:21:35Z EXIT 0: rm -rf ~/venv_lora_gpu && ~/.local/bin/uv venv --python 3.11 ~/venv_lora_gpu
+=== 2026-12-28T03:21:35Z STEP: grep -v -E '^flash-attn==' ~/lora-one/requirements.txt > ~/req_gpu.txt && ~/.local/bin/uv pip install --python ~/venv_lora_gpu/bin/python pip -r ~/req_gpu.txt 2>&1 | tail -15
+Using Python 3.11.18 environment at: venv_lora_gpu
+error: No solution found when resolving dependencies
+  cause: Because huggingface-cli was not found in the package registry and you require huggingface-cli==0.1, we can conclude that your requirements are unsatisfiable.
+=== 2026-12-28T03:21:36Z EXIT 0: grep -v -E '^flash-attn==' ~/lora-one/requirements.txt > ~/req_gpu.txt && ~/.local/bin/uv pip install --python ~/venv_lora_gpu/bin/python pip -r ~/req_gpu.txt 2>&1 | tail -15
+=== 2026-12-28T03:21:36Z STEP: ~/venv_lora_gpu/bin/python -c 'import torch,transformers,datasets,peft,hydra,accelerate;print(torch.__version__,torch.cuda.is_available(),torch.cuda.get_device_name(0),transformers.__version__,datasets.__version__,peft.__version__,accelerate.__version__)'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'torch'
+=== 2026-12-28T03:21:37Z EXIT 1: ~/venv_lora_gpu/bin/python -c 'import torch,transformers,datasets,peft,hydra,accelerate;print(torch.__version__,torch.cuda.is_available(),torch.cuda.get_device_name(0),transformers.__version__,datasets.__version__,peft.__version__,accelerate.__version__)'
+=== 2026-12-28T03:21:37Z STEP: cd ~/lora-one && WANDB_MODE=offline ~/venv_lora_gpu/bin/python -c 'from data import load_mrpc; a,b,c=load_mrpc(); print(len(a),len(b)); print(a[0])'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/<user>/lora-one/data.py", line 1, in <module>
+    from datasets import load_dataset, Dataset
+ModuleNotFoundError: No module named 'datasets'
+=== 2026-12-28T03:21:37Z EXIT 1: cd ~/lora-one && WANDB_MODE=offline ~/venv_lora_gpu/bin/python -c 'from data import load_mrpc; a,b,c=load_mrpc(); print(len(a),len(b)); print(a[0])'
+=== 2026-12-28T03:21:37Z STEP: cd ~/lora-one && ~/venv_lora_gpu/bin/python -c 'from transformers import AutoModelForSeq2SeqLM, AutoTokenizer; AutoTokenizer.from_pretrained("t5-base"); m=AutoModelForSeq2SeqLM.from_pretrained("t5-base"); print(sum(p.numel() for p in m.parameters()))'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'transformers'
+=== 2026-12-28T03:21:37Z EXIT 1: cd ~/lora-one && ~/venv_lora_gpu/bin/python -c 'from transformers import AutoModelForSeq2SeqLM, AutoTokenizer; AutoTokenizer.from_pretrained("t5-base"); m=AutoModelForSeq2SeqLM.from_pretrained("t5-base"); print(sum(p.numel() for p in m.parameters()))'
+=== 2026-12-28T03:21:37Z STEP: ~/venv_lora_gpu/bin/pip freeze > ~/pip_freeze_gpu.txt; wc -l ~/pip_freeze_gpu.txt
+bash: line 1: /home/<user>/venv_lora_gpu/bin/pip: No such file or directory
+0 /home/<user>/pip_freeze_gpu.txt
+=== 2026-12-28T03:21:37Z EXIT 0: ~/venv_lora_gpu/bin/pip freeze > ~/pip_freeze_gpu.txt; wc -l ~/pip_freeze_gpu.txt
+SETUP_DONE

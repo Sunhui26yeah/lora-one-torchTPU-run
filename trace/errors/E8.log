@@ -1,0 +1,576 @@
+===== occurrence 1 at 2026-12-28T03:33:23Z =====
+[2026-12-28 03:27:17,914][HYDRA] Launching 1 jobs locally
+[2026-12-28 03:27:17,914][HYDRA] 	#0 : ++dataset_name=mrpc ++seed=42 model=t5base ++model.saving=False ++model.weight_decay=0.0 +init=gradient ++init.direction=LoRA-One ++init.scale=stable ++init.stable_gamma=64 ++init.max_length=128 +peft=all ++peft.lora_r=8 peft.use_rslora=True peft.lora_alpha=16 model.learning_rate=0.0001 wandb.name=lora-one-mrpc model.epochs=0.5 model.eval_epochs=0.5
+[2026-12-28 03:27:18,029][__main__][INFO] - dry_run: false
+wandb:
+  project: xxx
+  name: lora-one-mrpc
+  entity: xxx
+model:
+  name: t5-base
+  type: ConditionalGeneration
+  epochs: 0.5
+  per_device_batch_size: 32
+  real_batch_size: 32
+  bf16: false
+  eval_epochs: 0.5
+  early_stopping_patience: 5
+  max_length: 128
+  logging_steps: 1
+  learning_rate: 0.0001
+  saving: false
+  weight_decay: 0.0
+init:
+  mode: gradient
+  bsz: 1
+  iters: 8
+  direction: LoRA-One
+  max_length: 128
+  dtype: fp32
+  scale: stable
+  stable_gamma: 64
+peft:
+  use_peft: true
+  lora_r: 8
+  lora_relative_r: null
+  lora_target_modules: all
+  train_embeddings: false
+  use_rslora: true
+  use_loraplus: false
+  loraplus_lr_ratio: 16
+  lora_alpha: 16
+  lora_dropout: 0.0
+dataset_name: mrpc
+seed: 42
+
+wandb: Tracking run with wandb version 0.17.0
+wandb: W&B syncing is set to `offline` in this directory.  
+wandb: Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+[2026-12-28 03:27:20,203][data][INFO] - Cached data for load_mrpc
+/home/<user>/venv_lora_gpu/lib/python3.11/site-packages/huggingface_hub/file_download.py:1132: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+[2026-12-28 03:27:20,442][accelerate.utils.modeling][INFO] - We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+[2026-12-28 03:27:21,477][__main__][INFO] - Estimating gradient
+
+Estimating gradient:   0%|          | 0/8 [00:00<?, ?it/s]
+Estimating gradient:  12%|█▎        | 1/8 [00:01<00:10,  1.55s/it]
+Estimating gradient:  25%|██▌       | 2/8 [00:02<00:06,  1.10s/it]
+Estimating gradient:  38%|███▊      | 3/8 [00:03<00:04,  1.04it/s]
+Estimating gradient:  50%|█████     | 4/8 [00:03<00:03,  1.14it/s]
+Estimating gradient:  62%|██████▎   | 5/8 [00:04<00:02,  1.22it/s]
+Estimating gradient:  75%|███████▌  | 6/8 [00:05<00:01,  1.23it/s]
+Estimating gradient:  88%|████████▊ | 7/8 [00:06<00:00,  1.26it/s]
+Estimating gradient: 100%|██████████| 8/8 [00:06<00:00,  1.28it/s]
+Estimating gradient: 100%|██████████| 8/8 [00:06<00:00,  1.16it/s]
+
+Reinitializing Lora:   0%|          | 0/2271 [00:00<?, ?it/s]
+Reinitializing Lora:   0%|          | 11/2271 [00:00<00:37, 59.63it/s]
+Reinitializing Lora:   1%|▏         | 31/2271 [00:00<00:24, 90.28it/s]
+Reinitializing Lora:   2%|▏         | 56/2271 [00:00<00:22, 99.56it/s]
+Reinitializing Lora:   3%|▎         | 66/2271 [00:00<00:24, 91.18it/s]
+Reinitializing Lora:   4%|▍         | 94/2271 [00:00<00:18, 115.13it/s]
+Reinitializing Lora:   5%|▌         | 114/2271 [00:01<00:18, 114.32it/s]
+Reinitializing Lora:   6%|▌         | 128/2271 [00:01<00:19, 110.19it/s]
+Reinitializing Lora:   6%|▌         | 139/2271 [00:01<00:20, 101.64it/s]
+Reinitializing Lora:   7%|▋         | 166/2271 [00:01<00:17, 118.70it/s]
+Reinitializing Lora:   8%|▊         | 186/2271 [00:01<00:17, 116.58it/s]
+Reinitializing Lora:   9%|▉         | 200/2271 [00:01<00:18, 112.48it/s]
+Reinitializing Lora:   9%|▉         | 212/2271 [00:01<00:19, 105.47it/s]
+Reinitializing Lora:  10%|█         | 238/2271 [00:02<00:17, 119.22it/s]
+Reinitializing Lora:  11%|█▏        | 258/2271 [00:02<00:17, 117.10it/s]
+Reinitializing Lora:  12%|█▏        | 272/2271 [00:02<00:17, 112.98it/s]
+Reinitializing Lora:  13%|█▎        | 284/2271 [00:02<00:18, 105.86it/s]
+Reinitializing Lora:  14%|█▎        | 310/2271 [00:02<00:16, 118.19it/s]
+Reinitializing Lora:  15%|█▍        | 330/2271 [00:02<00:16, 116.48it/s]
+Reinitializing Lora:  15%|█▌        | 344/2271 [00:03<00:17, 112.54it/s]
+Reinitializing Lora:  16%|█▌        | 356/2271 [00:03<00:18, 105.42it/s]
+Reinitializing Lora:  17%|█▋        | 382/2271 [00:03<00:16, 117.98it/s]
+Reinitializing Lora:  18%|█▊        | 402/2271 [00:03<00:16, 116.45it/s]
+Reinitializing Lora:  18%|█▊        | 416/2271 [00:03<00:16, 112.53it/s]
+Reinitializing Lora:  19%|█▉        | 428/2271 [00:03<00:17, 105.56it/s]
+Reinitializing Lora:  20%|█▉        | 454/2271 [00:04<00:15, 119.18it/s]
+Reinitializing Lora:  21%|██        | 474/2271 [00:04<00:15, 116.55it/s]
+Reinitializing Lora:  21%|██▏       | 488/2271 [00:04<00:15, 112.27it/s]
+Reinitializing Lora:  22%|██▏       | 500/2271 [00:04<00:16, 105.12it/s]
+Reinitializing Lora:  23%|██▎       | 526/2271 [00:04<00:14, 117.68it/s]
+Reinitializing Lora:  24%|██▍       | 546/2271 [00:04<00:14, 116.10it/s]
+Reinitializing Lora:  25%|██▍       | 560/2271 [00:05<00:15, 111.18it/s]
+Reinitializing Lora:  25%|██▌       | 571/2271 [00:05<00:16, 102.49it/s]
+Reinitializing Lora:  26%|██▋       | 598/2271 [00:05<00:14, 118.73it/s]
+Reinitializing Lora:  27%|██▋       | 618/2271 [00:05<00:14, 115.34it/s]
+Reinitializing Lora:  28%|██▊       | 632/2271 [00:05<00:14, 111.77it/s]
+Reinitializing Lora:  28%|██▊       | 643/2271 [00:05<00:15, 103.06it/s]
+Reinitializing Lora:  30%|██▉       | 670/2271 [00:06<00:13, 118.44it/s]
+Reinitializing Lora:  30%|███       | 690/2271 [00:06<00:13, 116.49it/s]
+Reinitializing Lora:  31%|███       | 704/2271 [00:06<00:13, 112.35it/s]
+Reinitializing Lora:  32%|███▏      | 716/2271 [00:06<00:14, 105.06it/s]
+Reinitializing Lora:  33%|███▎      | 742/2271 [00:06<00:12, 118.10it/s]
+Reinitializing Lora:  34%|███▎      | 762/2271 [00:06<00:12, 116.30it/s]
+Reinitializing Lora:  34%|███▍      | 776/2271 [00:06<00:13, 112.42it/s]
+Reinitializing Lora:  35%|███▍      | 788/2271 [00:07<00:14, 105.55it/s]
+Reinitializing Lora:  36%|███▌      | 814/2271 [00:07<00:12, 119.38it/s]
+Reinitializing Lora:  37%|███▋      | 834/2271 [00:07<00:12, 117.23it/s]
+Reinitializing Lora:  37%|███▋      | 848/2271 [00:07<00:12, 113.05it/s]
+Reinitializing Lora:  38%|███▊      | 860/2271 [00:07<00:13, 105.73it/s]
+Reinitializing Lora:  39%|███▊      | 880/2271 [00:07<00:11, 126.24it/s]
+Reinitializing Lora:  39%|███▉      | 894/2271 [00:07<00:10, 129.14it/s]
+Reinitializing Lora:  40%|████      | 910/2271 [00:08<00:11, 114.18it/s]
+Reinitializing Lora:  41%|████      | 935/2271 [00:08<00:10, 123.16it/s]
+Reinitializing Lora:  42%|████▏     | 955/2271 [00:08<00:11, 118.95it/s]
+Reinitializing Lora:  43%|████▎     | 969/2271 [00:08<00:11, 113.47it/s]
+Reinitializing Lora:  43%|████▎     | 981/2271 [00:08<00:12, 106.66it/s]
+Reinitializing Lora:  44%|████▍     | 997/2271 [00:08<00:10, 118.28it/s]
+Reinitializing Lora:  44%|████▍     | 1010/2271 [00:08<00:10, 120.76it/s]
+Reinitializing Lora:  45%|████▌     | 1027/2271 [00:09<00:11, 111.00it/s]
+Reinitializing Lora:  46%|████▋     | 1051/2271 [00:09<00:10, 117.78it/s]
+Reinitializing Lora:  47%|████▋     | 1071/2271 [00:09<00:10, 115.96it/s]
+Reinitializing Lora:  48%|████▊     | 1085/2271 [00:09<00:10, 111.82it/s]
+Reinitializing Lora:  48%|████▊     | 1097/2271 [00:09<00:11, 105.75it/s]
+Reinitializing Lora:  49%|████▉     | 1113/2271 [00:09<00:09, 116.94it/s]
+Reinitializing Lora:  50%|████▉     | 1126/2271 [00:09<00:09, 119.80it/s]
+Reinitializing Lora:  50%|█████     | 1143/2271 [00:10<00:10, 109.70it/s]
+Reinitializing Lora:  51%|█████▏    | 1167/2271 [00:10<00:09, 117.71it/s]
+Reinitializing Lora:  52%|█████▏    | 1187/2271 [00:10<00:09, 115.76it/s]
+Reinitializing Lora:  53%|█████▎    | 1201/2271 [00:10<00:09, 111.02it/s]
+Reinitializing Lora:  53%|█████▎    | 1213/2271 [00:10<00:10, 105.57it/s]
+Reinitializing Lora:  55%|█████▍    | 1239/2271 [00:10<00:09, 114.56it/s]
+Reinitializing Lora:  55%|█████▌    | 1259/2271 [00:11<00:08, 114.33it/s]
+Reinitializing Lora:  56%|█████▋    | 1283/2271 [00:11<00:08, 119.56it/s]
+Reinitializing Lora:  57%|█████▋    | 1303/2271 [00:11<00:08, 117.25it/s]
+Reinitializing Lora:  58%|█████▊    | 1317/2271 [00:11<00:08, 113.48it/s]
+Reinitializing Lora:  59%|█████▊    | 1329/2271 [00:11<00:08, 107.54it/s]
+Reinitializing Lora:  59%|█████▉    | 1345/2271 [00:11<00:07, 118.70it/s]
+Reinitializing Lora:  60%|██████    | 1365/2271 [00:12<00:07, 114.63it/s]
+Reinitializing Lora:  61%|██████    | 1389/2271 [00:12<00:07, 121.48it/s]
+Reinitializing Lora:  62%|██████▏   | 1409/2271 [00:12<00:07, 117.71it/s]
+Reinitializing Lora:  63%|██████▎   | 1433/2271 [00:12<00:07, 113.43it/s]
+Reinitializing Lora:  64%|██████▎   | 1445/2271 [00:12<00:07, 108.10it/s]
+Reinitializing Lora:  64%|██████▍   | 1461/2271 [00:12<00:06, 117.95it/s]
+Reinitializing Lora:  65%|██████▍   | 1474/2271 [00:12<00:06, 120.11it/s]
+Reinitializing Lora:  66%|██████▌   | 1491/2271 [00:13<00:07, 110.56it/s]
+Reinitializing Lora:  67%|██████▋   | 1515/2271 [00:13<00:06, 118.53it/s]
+Reinitializing Lora:  68%|██████▊   | 1535/2271 [00:13<00:06, 115.77it/s]
+Reinitializing Lora:  68%|██████▊   | 1549/2271 [00:13<00:06, 112.14it/s]
+Reinitializing Lora:  69%|██████▊   | 1561/2271 [00:13<00:06, 105.47it/s]
+Reinitializing Lora:  69%|██████▉   | 1577/2271 [00:13<00:05, 116.78it/s]
+Reinitializing Lora:  70%|███████   | 1590/2271 [00:14<00:05, 119.64it/s]
+Reinitializing Lora:  71%|███████   | 1607/2271 [00:14<00:06, 110.53it/s]
+Reinitializing Lora:  72%|███████▏  | 1631/2271 [00:14<00:05, 119.43it/s]
+Reinitializing Lora:  73%|███████▎  | 1651/2271 [00:14<00:05, 115.58it/s]
+Reinitializing Lora:  73%|███████▎  | 1665/2271 [00:14<00:05, 111.51it/s]
+Reinitializing Lora:  74%|███████▍  | 1677/2271 [00:14<00:05, 104.74it/s]
+Reinitializing Lora:  75%|███████▍  | 1693/2271 [00:14<00:04, 116.73it/s]
+Reinitializing Lora:  75%|███████▌  | 1713/2271 [00:15<00:04, 113.39it/s]
+Reinitializing Lora:  76%|███████▋  | 1737/2271 [00:15<00:04, 120.66it/s]
+Reinitializing Lora:  77%|███████▋  | 1757/2271 [00:15<00:04, 117.85it/s]
+Reinitializing Lora:  78%|███████▊  | 1781/2271 [00:15<00:04, 113.68it/s]
+Reinitializing Lora:  79%|███████▉  | 1793/2271 [00:15<00:04, 107.83it/s]
+Reinitializing Lora:  80%|███████▉  | 1809/2271 [00:15<00:03, 117.53it/s]
+Reinitializing Lora:  80%|████████  | 1822/2271 [00:16<00:03, 120.11it/s]
+Reinitializing Lora:  81%|████████  | 1839/2271 [00:16<00:03, 111.15it/s]
+Reinitializing Lora:  82%|████████▏ | 1863/2271 [00:16<00:03, 119.72it/s]
+Reinitializing Lora:  83%|████████▎ | 1883/2271 [00:16<00:03, 116.70it/s]
+Reinitializing Lora:  84%|████████▎ | 1897/2271 [00:16<00:03, 112.75it/s]
+Reinitializing Lora:  84%|████████▍ | 1909/2271 [00:16<00:03, 106.27it/s]
+Reinitializing Lora:  85%|████████▍ | 1925/2271 [00:16<00:02, 117.89it/s]
+Reinitializing Lora:  86%|████████▌ | 1945/2271 [00:17<00:02, 112.94it/s]
+Reinitializing Lora:  87%|████████▋ | 1969/2271 [00:17<00:02, 118.74it/s]
+Reinitializing Lora:  88%|████████▊ | 1989/2271 [00:17<00:02, 116.64it/s]
+Reinitializing Lora:  89%|████████▊ | 2013/2271 [00:17<00:02, 111.88it/s]
+Reinitializing Lora:  89%|████████▉ | 2025/2271 [00:17<00:02, 106.04it/s]
+Reinitializing Lora:  90%|████████▉ | 2041/2271 [00:17<00:01, 116.21it/s]
+Reinitializing Lora:  90%|█████████ | 2054/2271 [00:18<00:01, 118.36it/s]
+Reinitializing Lora:  91%|█████████ | 2071/2271 [00:18<00:01, 109.69it/s]
+Reinitializing Lora:  92%|█████████▏| 2095/2271 [00:18<00:01, 118.02it/s]
+Reinitializing Lora:  93%|█████████▎| 2115/2271 [00:18<00:01, 115.07it/s]
+Reinitializing Lora:  94%|█████████▎| 2129/2271 [00:18<00:01, 111.73it/s]
+Reinitializing Lora:  94%|█████████▍| 2141/2271 [00:18<00:01, 105.94it/s]
+Reinitializing Lora:  95%|█████████▌| 2167/2271 [00:19<00:00, 115.72it/s]
+Reinitializing Lora:  96%|█████████▋| 2187/2271 [00:19<00:00, 114.08it/s]
+Reinitializing Lora:  97%|█████████▋| 2211/2271 [00:19<00:00, 120.35it/s]
+Reinitializing Lora:  98%|█████████▊| 2231/2271 [00:19<00:00, 117.80it/s]
+Reinitializing Lora:  99%|█████████▉| 2245/2271 [00:19<00:00, 113.08it/s]
+Reinitializing Lora:  99%|█████████▉| 2257/2271 [00:19<00:00, 107.04it/s]
+Reinitializing Lora: 100%|██████████| 2271/2271 [00:19<00:00, 114.14it/s]
+[2026-12-28 03:27:48,586][__main__][INFO] - {'trainable_params': 3244032, 'orig_params': 222903552, 'all_params': 226147584, 'trainable_ratio': 0.014344756387050326, 'param_ratio': 0.014553523130936918}
+[2026-12-28 03:27:48,599][utils][INFO] - Begin training using Seq2SeqTrainer
+
+  0%|          | 0/58 [00:00<?, ?it/s]
+  2%|▏         | 1/58 [00:00<00:25,  2.25it/s]
+                                              
+
+  2%|▏         | 1/58 [00:00<00:25,  2.25it/s]
+  3%|▎         | 2/58 [00:00<00:20,  2.68it/s]
+                                              
+
+  3%|▎         | 2/58 [00:00<00:20,  2.68it/s]
+  5%|▌         | 3/58 [00:01<00:19,  2.82it/s]
+                                              
+
+  5%|▌         | 3/58 [00:01<00:19,  2.82it/s]
+  7%|▋         | 4/58 [00:01<00:18,  2.99it/s]
+                                              
+
+  7%|▋         | 4/58 [00:01<00:18,  2.99it/s]
+  9%|▊         | 5/58 [00:01<00:17,  3.09it/s]
+                                              
+
+  9%|▊         | 5/58 [00:01<00:17,  3.09it/s]
+ 10%|█         | 6/58 [00:02<00:17,  2.98it/s]
+                                              
+
+ 10%|█         | 6/58 [00:02<00:17,  2.98it/s]
+ 12%|█▏        | 7/58 [00:02<00:17,  2.92it/s]
+                                              
+
+ 12%|█▏        | 7/58 [00:02<00:17,  2.92it/s]
+ 14%|█▍        | 8/58 [00:02<00:16,  2.95it/s]
+                                              
+
+ 14%|█▍        | 8/58 [00:02<00:16,  2.95it/s]
+ 16%|█▌        | 9/58 [00:03<00:16,  3.01it/s]
+                                              
+
+ 16%|█▌        | 9/58 [00:03<00:16,  3.01it/s]
+ 17%|█▋        | 10/58 [00:03<00:15,  3.06it/s]
+                                               
+
+ 17%|█▋        | 10/58 [00:03<00:15,  3.06it/s]
+ 19%|█▉        | 11/58 [00:03<00:15,  3.08it/s]
+                                               
+
+ 19%|█▉        | 11/58 [00:03<00:15,  3.08it/s]
+ 21%|██        | 12/58 [00:04<00:14,  3.10it/s]
+                                               
+
+ 21%|██        | 12/58 [00:04<00:14,  3.10it/s]
+ 22%|██▏       | 13/58 [00:04<00:14,  3.13it/s]
+                                               
+
+ 22%|██▏       | 13/58 [00:04<00:14,  3.13it/s]
+ 24%|██▍       | 14/58 [00:04<00:14,  3.13it/s]
+                                               
+
+ 24%|██▍       | 14/58 [00:04<00:14,  3.13it/s]
+ 26%|██▌       | 15/58 [00:04<00:13,  3.27it/s]
+                                               
+
+ 26%|██▌       | 15/58 [00:04<00:13,  3.27it/s]
+ 28%|██▊       | 16/58 [00:05<00:13,  3.21it/s]
+                                               
+
+ 28%|██▊       | 16/58 [00:05<00:13,  3.21it/s]
+ 29%|██▉       | 17/58 [00:05<00:12,  3.17it/s]
+                                               
+
+ 29%|██▉       | 17/58 [00:05<00:12,  3.17it/s]
+ 31%|███       | 18/58 [00:05<00:12,  3.16it/s]
+                                               
+
+ 31%|███       | 18/58 [00:05<00:12,  3.16it/s]
+ 33%|███▎      | 19/58 [00:06<00:12,  3.15it/s]
+                                               
+
+ 33%|███▎      | 19/58 [00:06<00:12,  3.15it/s]
+ 34%|███▍      | 20/58 [00:06<00:11,  3.17it/s]
+                                               
+
+ 34%|███▍      | 20/58 [00:06<00:11,  3.17it/s]
+ 36%|███▌      | 21/58 [00:06<00:11,  3.21it/s]
+                                               
+
+ 36%|███▌      | 21/58 [00:06<00:11,  3.21it/s]
+ 38%|███▊      | 22/58 [00:07<00:11,  3.06it/s]
+                                               
+
+ 38%|███▊      | 22/58 [00:07<00:11,  3.06it/s]
+ 40%|███▉      | 23/58 [00:07<00:11,  3.08it/s]
+                                               
+
+ 40%|███▉      | 23/58 [00:07<00:11,  3.08it/s]
+ 41%|████▏     | 24/58 [00:07<00:10,  3.12it/s]
+                                               
+
+ 41%|████▏     | 24/58 [00:07<00:10,  3.12it/s]
+ 43%|████▎     | 25/58 [00:08<00:10,  3.22it/s]
+                                               
+
+ 43%|████▎     | 25/58 [00:08<00:10,  3.22it/s]
+ 45%|████▍     | 26/58 [00:08<00:10,  3.09it/s]
+                                               
+
+ 45%|████▍     | 26/58 [00:08<00:10,  3.09it/s]
+ 47%|████▋     | 27/58 [00:08<00:09,  3.15it/s]
+                                               
+
+ 47%|████▋     | 27/58 [00:08<00:09,  3.15it/s]
+ 48%|████▊     | 28/58 [00:09<00:09,  3.17it/s]
+                                               
+
+ 48%|████▊     | 28/58 [00:09<00:09,  3.17it/s]
+ 50%|█████     | 29/58 [00:09<00:09,  3.17it/s]
+                                               
+
+ 50%|█████     | 29/58 [00:09<00:09,  3.17it/s]
+ 52%|█████▏    | 30/58 [00:09<00:08,  3.17it/s]
+                                               
+
+ 52%|█████▏    | 30/58 [00:09<00:08,  3.17it/s]
+ 53%|█████▎    | 31/58 [00:10<00:08,  3.14it/s]
+                                               
+
+ 53%|█████▎    | 31/58 [00:10<00:08,  3.14it/s]
+ 55%|█████▌    | 32/58 [00:10<00:08,  3.04it/s]
+                                               
+
+ 55%|█████▌    | 32/58 [00:10<00:08,  3.04it/s]
+ 57%|█████▋    | 33/58 [00:10<00:08,  2.96it/s]
+                                               
+
+ 57%|█████▋    | 33/58 [00:10<00:08,  2.96it/s]
+ 59%|█████▊    | 34/58 [00:11<00:07,  3.05it/s]
+                                               
+
+ 59%|█████▊    | 34/58 [00:11<00:07,  3.05it/s]
+ 60%|██████    | 35/58 [00:11<00:07,  3.05it/s]
+                                               
+
+ 60%|██████    | 35/58 [00:11<00:07,  3.05it/s]
+ 62%|██████▏   | 36/58 [00:11<00:07,  3.06it/s]
+                                               
+
+ 62%|██████▏   | 36/58 [00:11<00:07,  3.06it/s]
+ 64%|██████▍   | 37/58 [00:12<00:06,  3.06it/s]
+                                               
+
+ 64%|██████▍   | 37/58 [00:12<00:06,  3.06it/s]
+ 66%|██████▌   | 38/58 [00:12<00:06,  3.09it/s]
+                                               
+
+ 66%|██████▌   | 38/58 [00:12<00:06,  3.09it/s]
+ 67%|██████▋   | 39/58 [00:12<00:06,  3.13it/s]
+                                               
+
+ 67%|██████▋   | 39/58 [00:12<00:06,  3.13it/s]
+ 69%|██████▉   | 40/58 [00:12<00:05,  3.22it/s]
+                                               
+
+ 69%|██████▉   | 40/58 [00:12<00:05,  3.22it/s]
+ 71%|███████   | 41/58 [00:13<00:05,  3.33it/s]
+                                               
+
+ 71%|███████   | 41/58 [00:13<00:05,  3.33it/s]
+ 72%|███████▏  | 42/58 [00:13<00:04,  3.22it/s]
+                                               
+
+ 72%|███████▏  | 42/58 [00:13<00:04,  3.22it/s]
+ 74%|███████▍  | 43/58 [00:13<00:04,  3.20it/s]
+                                               
+
+ 74%|███████▍  | 43/58 [00:13<00:04,  3.20it/s]
+ 76%|███████▌  | 44/58 [00:14<00:04,  3.29it/s]
+                                               
+
+ 76%|███████▌  | 44/58 [00:14<00:04,  3.29it/s]
+ 78%|███████▊  | 45/58 [00:14<00:03,  3.26it/s]
+                                               
+
+ 78%|███████▊  | 45/58 [00:14<00:03,  3.26it/s]
+ 79%|███████▉  | 46/58 [00:14<00:03,  3.20it/s]
+                                               
+
+ 79%|███████▉  | 46/58 [00:14<00:03,  3.20it/s]
+ 81%|████████  | 47/58 [00:15<00:03,  3.22it/s]
+                                               
+
+ 81%|████████  | 47/58 [00:15<00:03,  3.22it/s]
+ 83%|████████▎ | 48/58 [00:15<00:03,  3.02it/s]
+                                               
+
+ 83%|████████▎ | 48/58 [00:15<00:03,  3.02it/s]
+ 84%|████████▍ | 49/58 [00:15<00:02,  3.06it/s]
+                                               
+
+ 84%|████████▍ | 49/58 [00:15<00:02,  3.06it/s]
+ 86%|████████▌ | 50/58 [00:16<00:02,  3.12it/s]
+                                               
+
+ 86%|████████▌ | 50/58 [00:16<00:02,  3.12it/s]
+ 88%|████████▊ | 51/58 [00:16<00:02,  3.03it/s]
+                                               
+
+ 88%|████████▊ | 51/58 [00:16<00:02,  3.03it/s]
+ 90%|████████▉ | 52/58 [00:16<00:01,  3.05it/s]
+                                               
+
+ 90%|████████▉ | 52/58 [00:16<00:01,  3.05it/s]
+ 91%|█████████▏| 53/58 [00:17<00:01,  3.08it/s]
+                                               
+
+ 91%|█████████▏| 53/58 [00:17<00:01,  3.08it/s]
+ 93%|█████████▎| 54/58 [00:17<00:01,  3.11it/s]
+                                               
+
+ 93%|█████████▎| 54/58 [00:17<00:01,  3.11it/s]
+ 95%|█████████▍| 55/58 [00:17<00:00,  3.16it/s]
+                                               
+
+ 95%|█████████▍| 55/58 [00:17<00:00,  3.16it/s]
+ 97%|█████████▋| 56/58 [00:18<00:00,  3.16it/s]
+                                               
+
+ 97%|█████████▋| 56/58 [00:18<00:00,  3.16it/s]
+ 98%|█████████▊| 57/58 [00:18<00:00,  3.14it/s]
+                                               
+
+ 98%|█████████▊| 57/58 [00:18<00:00,  3.14it/s]{'loss': 2.3484, 'grad_norm': 5.212052345275879, 'learning_rate': 1.0000000000000002e-06, 'epoch': 0.01}
+{'loss': 2.1521, 'grad_norm': 5.571674346923828, 'learning_rate': 2.0000000000000003e-06, 'epoch': 0.02}
+{'loss': 2.2981, 'grad_norm': 9.645393371582031, 'learning_rate': 3e-06, 'epoch': 0.03}
+{'loss': 2.2846, 'grad_norm': 5.68682336807251, 'learning_rate': 4.000000000000001e-06, 'epoch': 0.03}
+{'loss': 2.4179, 'grad_norm': 10.257746696472168, 'learning_rate': 5e-06, 'epoch': 0.04}
+{'loss': 2.8056, 'grad_norm': 8.146224021911621, 'learning_rate': 6e-06, 'epoch': 0.05}
+{'loss': 2.3274, 'grad_norm': 5.911393165588379, 'learning_rate': 7.000000000000001e-06, 'epoch': 0.06}
+{'loss': 2.1195, 'grad_norm': 4.428314208984375, 'learning_rate': 8.000000000000001e-06, 'epoch': 0.07}
+{'loss': 2.4608, 'grad_norm': 8.422120094299316, 'learning_rate': 9e-06, 'epoch': 0.08}
+{'loss': 2.4512, 'grad_norm': 8.763315200805664, 'learning_rate': 1e-05, 'epoch': 0.09}
+{'loss': 2.0947, 'grad_norm': 6.627607345581055, 'learning_rate': 1.1000000000000001e-05, 'epoch': 0.1}
+{'loss': 2.2644, 'grad_norm': 5.531023025512695, 'learning_rate': 1.2e-05, 'epoch': 0.1}
+{'loss': 2.8146, 'grad_norm': 7.539649963378906, 'learning_rate': 1.3000000000000001e-05, 'epoch': 0.11}
+{'loss': 2.2904, 'grad_norm': 4.877528190612793, 'learning_rate': 1.4000000000000001e-05, 'epoch': 0.12}
+{'loss': 2.0617, 'grad_norm': 4.838768482208252, 'learning_rate': 1.5e-05, 'epoch': 0.13}
+{'loss': 2.2522, 'grad_norm': 5.091631889343262, 'learning_rate': 1.6000000000000003e-05, 'epoch': 0.14}
+{'loss': 2.4753, 'grad_norm': 4.5919623374938965, 'learning_rate': 1.7000000000000003e-05, 'epoch': 0.15}
+{'loss': 2.1621, 'grad_norm': 5.201003551483154, 'learning_rate': 1.8e-05, 'epoch': 0.16}
+{'loss': 2.4249, 'grad_norm': 5.653124809265137, 'learning_rate': 1.9e-05, 'epoch': 0.17}
+{'loss': 1.7447, 'grad_norm': 5.414463520050049, 'learning_rate': 2e-05, 'epoch': 0.17}
+{'loss': 1.8716, 'grad_norm': 4.379479885101318, 'learning_rate': 2.1e-05, 'epoch': 0.18}
+{'loss': 2.1069, 'grad_norm': 8.322784423828125, 'learning_rate': 2.2000000000000003e-05, 'epoch': 0.19}
+{'loss': 2.5415, 'grad_norm': 5.51487398147583, 'learning_rate': 2.3000000000000003e-05, 'epoch': 0.2}
+{'loss': 2.2159, 'grad_norm': 4.564980983734131, 'learning_rate': 2.4e-05, 'epoch': 0.21}
+{'loss': 2.4974, 'grad_norm': 5.7414445877075195, 'learning_rate': 2.5e-05, 'epoch': 0.22}
+{'loss': 2.022, 'grad_norm': 4.5780110359191895, 'learning_rate': 2.6000000000000002e-05, 'epoch': 0.23}
+{'loss': 2.0582, 'grad_norm': 4.404830455780029, 'learning_rate': 2.7000000000000002e-05, 'epoch': 0.23}
+{'loss': 2.205, 'grad_norm': 4.7357354164123535, 'learning_rate': 2.8000000000000003e-05, 'epoch': 0.24}
+{'loss': 2.0544, 'grad_norm': 6.001354217529297, 'learning_rate': 2.9e-05, 'epoch': 0.25}
+{'loss': 2.5095, 'grad_norm': 6.140312671661377, 'learning_rate': 3e-05, 'epoch': 0.26}
+{'loss': 2.1273, 'grad_norm': 5.053240776062012, 'learning_rate': 3.1e-05, 'epoch': 0.27}
+{'loss': 1.483, 'grad_norm': 4.085544109344482, 'learning_rate': 3.2000000000000005e-05, 'epoch': 0.28}
+{'loss': 1.4343, 'grad_norm': 4.7649407386779785, 'learning_rate': 3.3e-05, 'epoch': 0.29}
+{'loss': 1.7562, 'grad_norm': 4.846671104431152, 'learning_rate': 3.4000000000000007e-05, 'epoch': 0.3}
+{'loss': 1.8339, 'grad_norm': 5.333855152130127, 'learning_rate': 3.5e-05, 'epoch': 0.3}
+{'loss': 1.8076, 'grad_norm': 4.194514274597168, 'learning_rate': 3.6e-05, 'epoch': 0.31}
+{'loss': 1.5681, 'grad_norm': 4.352105140686035, 'learning_rate': 3.7e-05, 'epoch': 0.32}
+{'loss': 1.9492, 'grad_norm': 4.3479132652282715, 'learning_rate': 3.8e-05, 'epoch': 0.33}
+{'loss': 1.7547, 'grad_norm': 3.29061222076416, 'learning_rate': 3.9000000000000006e-05, 'epoch': 0.34}
+{'loss': 2.0964, 'grad_norm': 4.17283821105957, 'learning_rate': 4e-05, 'epoch': 0.35}
+{'loss': 2.0486, 'grad_norm': 5.340381622314453, 'learning_rate': 4.1e-05, 'epoch': 0.36}
+{'loss': 1.3934, 'grad_norm': 3.3646204471588135, 'learning_rate': 4.2e-05, 'epoch': 0.37}
+{'loss': 1.4997, 'grad_norm': 4.870090007781982, 'learning_rate': 4.3e-05, 'epoch': 0.37}
+{'loss': 1.421, 'grad_norm': 4.065648078918457, 'learning_rate': 4.4000000000000006e-05, 'epoch': 0.38}
+{'loss': 1.3007, 'grad_norm': 3.926071882247925, 'learning_rate': 4.5e-05, 'epoch': 0.39}
+{'loss': 1.5881, 'grad_norm': 4.004606246948242, 'learning_rate': 4.600000000000001e-05, 'epoch': 0.4}
+{'loss': 1.2485, 'grad_norm': 3.380528211593628, 'learning_rate': 4.7e-05, 'epoch': 0.41}
+{'loss': 1.4223, 'grad_norm': 3.1946163177490234, 'learning_rate': 4.8e-05, 'epoch': 0.42}
+{'loss': 1.4006, 'grad_norm': 3.184063673019409, 'learning_rate': 4.9e-05, 'epoch': 0.43}
+{'loss': 1.1278, 'grad_norm': 2.665323495864868, 'learning_rate': 5e-05, 'epoch': 0.43}
+{'loss': 1.3919, 'grad_norm': 2.582425117492676, 'learning_rate': 5.1000000000000006e-05, 'epoch': 0.44}
+{'loss': 1.2062, 'grad_norm': 2.4437193870544434, 'learning_rate': 5.2000000000000004e-05, 'epoch': 0.45}
+{'loss': 1.1147, 'grad_norm': 2.9121651649475098, 'learning_rate': 5.300000000000001e-05, 'epoch': 0.46}
+{'loss': 1.037, 'grad_norm': 2.1832752227783203, 'learning_rate': 5.4000000000000005e-05, 'epoch': 0.47}
+{'loss': 1.0661, 'grad_norm': 2.3205621242523193, 'learning_rate': 5.500000000000001e-05, 'epoch': 0.48}
+{'loss': 0.7027, 'grad_norm': 3.007420301437378, 'learning_rate': 5.6000000000000006e-05, 'epoch': 0.49}
+{'loss': 1.098, 'grad_norm': 2.1463685035705566, 'learning_rate': 5.6999999999999996e-05, 'epoch': 0.5}
+
+
+  0%|          | 0/13 [00:00<?, ?it/s][A
+
+ 15%|█▌        | 2/13 [00:00<00:00, 15.75it/s][A
+
+ 31%|███       | 4/13 [00:00<00:00,  9.96it/s][A
+
+ 46%|████▌     | 6/13 [00:00<00:00,  8.78it/s][A
+
+ 54%|█████▍    | 7/13 [00:00<00:00,  8.49it/s][A
+
+ 62%|██████▏   | 8/13 [00:00<00:00,  8.17it/s][A
+
+ 69%|██████▉   | 9/13 [00:01<00:00,  8.14it/s][A
+
+ 77%|███████▋  | 10/13 [00:01<00:00,  8.01it/s][A
+
+ 85%|████████▍ | 11/13 [00:01<00:00,  8.00it/s][A
+
+ 92%|█████████▏| 12/13 [00:01<00:00,  7.85it/s][A
+                                               
+
+                                               
+[A
+ 98%|█████████▊| 57/58 [00:20<00:00,  3.14it/s]
+
+100%|██████████| 13/13 [00:01<00:00,  7.85it/s][A
+
+                                               [A
+100%|██████████| 58/58 [00:20<00:00,  1.15it/s]
+                                               
+
+100%|██████████| 58/58 [00:20<00:00,  1.15it/s]/home/<user>/venv_lora_gpu/lib/python3.11/site-packages/huggingface_hub/file_download.py:1132: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+{'eval_loss': 0.9332607984542847, 'eval_accuracy': 0.6838235294117647, 'eval_runtime': 1.8293, 'eval_samples_per_second': 223.031, 'eval_steps_per_second': 7.106, 'epoch': 0.5}
+{'loss': 1.1668, 'grad_norm': 2.0222105979919434, 'learning_rate': 5.8e-05, 'epoch': 0.5}
+Error executing job with overrides: ['++dataset_name=mrpc', '++seed=42', 'model=t5base', '++model.saving=False', '++model.weight_decay=0.0', '+init=gradient', '++init.direction=LoRA-One', '++init.scale=stable', '++init.stable_gamma=64', '++init.max_length=128', '+peft=all', '++peft.lora_r=8', 'peft.use_rslora=True', 'peft.lora_alpha=16', 'model.learning_rate=0.0001', 'wandb.name=lora-one-mrpc', 'model.epochs=0.5', 'model.eval_epochs=0.5']
+Traceback (most recent call last):
+  File "/home/<user>/runs_lora/gpu_smoke/code/run_exp.py", line 578, in run_exp
+    model = training_loop(
+            ^^^^^^^^^^^^^^
+  File "/home/<user>/runs_lora/gpu_smoke/code/utils.py", line 326, in train_text_to_text_model
+    trainer.train()
+  File "/home/<user>/venv_lora_gpu/lib/python3.11/site-packages/transformers/trainer.py", line 1859, in train
+    return inner_training_loop(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/venv_lora_gpu/lib/python3.11/site-packages/transformers/trainer.py", line 2298, in _inner_training_loop
+    self._maybe_log_save_evaluate(tr_loss, grad_norm, model, trial, epoch, ignore_keys_for_eval)
+  File "/home/<user>/venv_lora_gpu/lib/python3.11/site-packages/transformers/trainer.py", line 2673, in _maybe_log_save_evaluate
+    self._save_checkpoint(model, trial, metrics=metrics)
+  File "/home/<user>/venv_lora_gpu/lib/python3.11/site-packages/transformers/trainer.py", line 2787, in _save_checkpoint
+    self._rotate_checkpoints(use_mtime=False, output_dir=run_dir)
+  File "/home/<user>/venv_lora_gpu/lib/python3.11/site-packages/transformers/trainer.py", line 3395, in _rotate_checkpoints
+    checkpoints_to_be_deleted = checkpoints_sorted[:number_of_checkpoints_to_delete]
+                                ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: slice indices must be integers or None or have an __index__ method
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+wandb: 
+wandb: Run history:
+wandb:           eval/accuracy ▁
+wandb:               eval/loss ▁
+wandb:            eval/runtime ▁
+wandb: eval/samples_per_second ▁
+wandb:   eval/steps_per_second ▁
+wandb:             train/epoch ▁▁▁▁▂▂▂▂▂▃▃▃▃▃▃▄▄▄▄▄▅▅▅▅▅▆▆▆▆▆▆▇▇▇▇▇████
+wandb:       train/global_step ▁▁▁▁▂▂▂▂▂▃▃▃▃▃▃▄▄▄▄▄▅▅▅▅▅▆▆▆▆▆▆▇▇▇▇▇████
+wandb:         train/grad_norm ▄▄▇█▆▃▆▅▄▃▃▃▄▄▃▆▃▄▃▃▅▄▃▃▃▃▂▃▄▃▃▃▂▂▂▁▂▁▂▁
+wandb:     train/learning_rate ▁▁▁▁▂▂▂▂▂▃▃▃▃▃▃▄▄▄▄▄▅▅▅▅▅▅▆▆▆▆▆▇▇▇▇▇▇███
+wandb:              train/loss ▆▆▆▇█▆▇▆▆▆▆▇▆▄▅▆▆▇▆▆▇▆▃▅▅▄▅▆▅▄▃▄▃▃▂▃▂▂▁▃
+wandb: 
+wandb: Run summary:
+wandb:              all_params 226147584
+wandb:           eval/accuracy 0.68382
+wandb:               eval/loss 0.93326
+wandb:            eval/runtime 1.8293
+wandb: eval/samples_per_second 223.031
+wandb:   eval/steps_per_second 7.106
+wandb:             orig_params 222903552
+wandb:             param_ratio 0.01455
+wandb:             train/epoch 0.50435
+wandb:       train/global_step 58
+wandb:         train/grad_norm 2.02221
+wandb:     train/learning_rate 6e-05
+wandb:              train/loss 1.1668
+wandb:        trainable_params 3244032
+wandb:         trainable_ratio 0.01434
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /home/<user>/runs_lora/gpu_smoke/code/wandb/offline-run-20261228_032719-dwcbq1ze
+wandb: Find logs at: ./wandb/offline-run-20261228_032719-dwcbq1ze/logs
+
+100%|██████████| 58/58 [00:22<00:00,  2.57it/s]

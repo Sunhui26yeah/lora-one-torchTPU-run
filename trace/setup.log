@@ -1,0 +1,360 @@
+# trace/setup.log: every setup step on each VM (UTC times, commands, outputs), including failed ones.
+# Scripts: tools are reproduced inline; each step line is '=== <UTC> STEP: <cmd>' followed by its output and '=== <UTC> EXIT <code>'.
+
+############ GPU VM issta-g2 (us-east4-a), setup try 1, 2026-12-28T03:21Z (FAILED: E1 huggingface-cli==0.1 not on PyPI)
+=== 2026-12-28T03:21:35Z STEP: nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+name, memory.total [MiB], driver_version
+NVIDIA L4, 23034 MiB, 580.196.07
+=== 2026-12-28T03:21:35Z EXIT 0: nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+=== 2026-12-28T03:21:35Z STEP: python3 --version; df -h / | tail -1
+Python 3.10.12
+/dev/root       146G   41G  105G  28% /
+=== 2026-12-28T03:21:35Z EXIT 0: python3 --version; df -h / | tail -1
+=== 2026-12-28T03:21:35Z STEP: test -x ~/.local/bin/uv || (curl -LsSf https://astral.sh/uv/install.sh | sh)
+=== 2026-12-28T03:21:35Z EXIT 0: test -x ~/.local/bin/uv || (curl -LsSf https://astral.sh/uv/install.sh | sh)
+=== 2026-12-28T03:21:35Z STEP: rm -rf ~/lora-one && git clone -q https://github.com/Sunhui26yeah/lora-one-torchTPU-run ~/lora-one && git -C ~/lora-one log --oneline -1
+c918477 1. Original code: https://github.com/YuanheZ/LoRA-One @ b797a10dcb818e9553b57fa060baa7b00df4484d
+=== 2026-12-28T03:21:35Z EXIT 0: rm -rf ~/lora-one && git clone -q https://github.com/Sunhui26yeah/lora-one-torchTPU-run ~/lora-one && git -C ~/lora-one log --oneline -1
+=== 2026-12-28T03:21:35Z STEP: rm -rf ~/venv_lora_gpu && ~/.local/bin/uv venv --python 3.11 ~/venv_lora_gpu
+Using CPython 3.11.18
+Creating virtual environment at: venv_lora_gpu
+Activate with: source venv_lora_gpu/bin/activate
+=== 2026-12-28T03:21:35Z EXIT 0: rm -rf ~/venv_lora_gpu && ~/.local/bin/uv venv --python 3.11 ~/venv_lora_gpu
+=== 2026-12-28T03:21:35Z STEP: grep -v -E '^flash-attn==' ~/lora-one/requirements.txt > ~/req_gpu.txt && ~/.local/bin/uv pip install --python ~/venv_lora_gpu/bin/python pip -r ~/req_gpu.txt 2>&1 | tail -15
+Using Python 3.11.18 environment at: venv_lora_gpu
+error: No solution found when resolving dependencies
+  cause: Because huggingface-cli was not found in the package registry and you require huggingface-cli==0.1, we can conclude that your requirements are unsatisfiable.
+=== 2026-12-28T03:21:36Z EXIT 0: grep -v -E '^flash-attn==' ~/lora-one/requirements.txt > ~/req_gpu.txt && ~/.local/bin/uv pip install --python ~/venv_lora_gpu/bin/python pip -r ~/req_gpu.txt 2>&1 | tail -15
+=== 2026-12-28T03:21:36Z STEP: ~/venv_lora_gpu/bin/python -c 'import torch,transformers,datasets,peft,hydra,accelerate;print(torch.__version__,torch.cuda.is_available(),torch.cuda.get_device_name(0),transformers.__version__,datasets.__version__,peft.__version__,accelerate.__version__)'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'torch'
+=== 2026-12-28T03:21:37Z EXIT 1: ~/venv_lora_gpu/bin/python -c 'import torch,transformers,datasets,peft,hydra,accelerate;print(torch.__version__,torch.cuda.is_available(),torch.cuda.get_device_name(0),transformers.__version__,datasets.__version__,peft.__version__,accelerate.__version__)'
+=== 2026-12-28T03:21:37Z STEP: cd ~/lora-one && WANDB_MODE=offline ~/venv_lora_gpu/bin/python -c 'from data import load_mrpc; a,b,c=load_mrpc(); print(len(a),len(b)); print(a[0])'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/<user>/lora-one/data.py", line 1, in <module>
+    from datasets import load_dataset, Dataset
+ModuleNotFoundError: No module named 'datasets'
+=== 2026-12-28T03:21:37Z EXIT 1: cd ~/lora-one && WANDB_MODE=offline ~/venv_lora_gpu/bin/python -c 'from data import load_mrpc; a,b,c=load_mrpc(); print(len(a),len(b)); print(a[0])'
+=== 2026-12-28T03:21:37Z STEP: cd ~/lora-one && ~/venv_lora_gpu/bin/python -c 'from transformers import AutoModelForSeq2SeqLM, AutoTokenizer; AutoTokenizer.from_pretrained("t5-base"); m=AutoModelForSeq2SeqLM.from_pretrained("t5-base"); print(sum(p.numel() for p in m.parameters()))'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'transformers'
+=== 2026-12-28T03:21:37Z EXIT 1: cd ~/lora-one && ~/venv_lora_gpu/bin/python -c 'from transformers import AutoModelForSeq2SeqLM, AutoTokenizer; AutoTokenizer.from_pretrained("t5-base"); m=AutoModelForSeq2SeqLM.from_pretrained("t5-base"); print(sum(p.numel() for p in m.parameters()))'
+=== 2026-12-28T03:21:37Z STEP: ~/venv_lora_gpu/bin/pip freeze > ~/pip_freeze_gpu.txt; wc -l ~/pip_freeze_gpu.txt
+bash: line 1: /home/<user>/venv_lora_gpu/bin/pip: No such file or directory
+0 /home/<user>/pip_freeze_gpu.txt
+=== 2026-12-28T03:21:37Z EXIT 0: ~/venv_lora_gpu/bin/pip freeze > ~/pip_freeze_gpu.txt; wc -l ~/pip_freeze_gpu.txt
+SETUP_DONE
+
+############ GPU VM issta-g2, setup try 2, 2026-12-28T03:23Z (OK; requirements.txt minus flash-attn and huggingface-cli; pipefail added)
+# script> #!/bin/bash
+# script> # GPU VM setup for the ORIGINAL LoRA-One code (run on issta-g2). Output goes to ~/lora_setup_gpu.log.
+# script> step() { echo "=== $(date -u +%FT%TZ) STEP: $*"; bash -o pipefail -c "$*"; ec=$?; echo "=== $(date -u +%FT%TZ) EXIT $ec: $*"; return $ec; }
+# script> cd ~
+# script> step "nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv"
+# script> step "python3 --version; df -h / | tail -1"
+# script> step "test -x ~/.local/bin/uv || (curl -LsSf https://astral.sh/uv/install.sh | sh)"
+# script> step "rm -rf ~/lora-one && git clone -q https://github.com/Sunhui26yeah/lora-one-torchTPU-run ~/lora-one && git -C ~/lora-one log --oneline -1"
+# script> step "rm -rf ~/venv_lora_gpu && ~/.local/bin/uv venv --python 3.11 ~/venv_lora_gpu"
+# script> # flash-attn==2.5.8 is omitted (needs a CUDA source build; only the Llama CausalLM path uses it). huggingface-cli==0.1 is omitted (no longer on PyPI, not imported; E1).
+# script> step "grep -v -E '^(flash-attn|huggingface-cli)==' ~/lora-one/requirements.txt > ~/req_gpu.txt && ~/.local/bin/uv pip install --python ~/venv_lora_gpu/bin/python pip -r ~/req_gpu.txt 2>&1 | tail -15"
+# script> step "~/venv_lora_gpu/bin/python -c 'import torch,transformers,datasets,peft,hydra,accelerate;print(torch.__version__,torch.cuda.is_available(),torch.cuda.get_device_name(0),transformers.__version__,datasets.__version__,peft.__version__,accelerate.__version__)'"
+# script> step "cd ~/lora-one && WANDB_MODE=offline ~/venv_lora_gpu/bin/python -c 'from data import load_mrpc; a,b,c=load_mrpc(); print(len(a),len(b)); print(a[0])'"
+# script> step "cd ~/lora-one && ~/venv_lora_gpu/bin/python -c 'from transformers import AutoModelForSeq2SeqLM, AutoTokenizer; AutoTokenizer.from_pretrained(\"t5-base\"); m=AutoModelForSeq2SeqLM.from_pretrained(\"t5-base\"); print(sum(p.numel() for p in m.parameters()))'"
+# script> step "~/venv_lora_gpu/bin/pip freeze > ~/pip_freeze_gpu.txt; wc -l ~/pip_freeze_gpu.txt"
+# script> echo SETUP_DONE
+=== 2026-12-28T03:23:11Z STEP: nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+name, memory.total [MiB], driver_version
+NVIDIA L4, 23034 MiB, 580.196.07
+=== 2026-12-28T03:23:11Z EXIT 0: nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+=== 2026-12-28T03:23:11Z STEP: python3 --version; df -h / | tail -1
+Python 3.10.12
+/dev/root       146G   41G  105G  28% /
+=== 2026-12-28T03:23:11Z EXIT 0: python3 --version; df -h / | tail -1
+=== 2026-12-28T03:23:11Z STEP: test -x ~/.local/bin/uv || (curl -LsSf https://astral.sh/uv/install.sh | sh)
+=== 2026-12-28T03:23:11Z EXIT 0: test -x ~/.local/bin/uv || (curl -LsSf https://astral.sh/uv/install.sh | sh)
+=== 2026-12-28T03:23:11Z STEP: rm -rf ~/lora-one && git clone -q https://github.com/Sunhui26yeah/lora-one-torchTPU-run ~/lora-one && git -C ~/lora-one log --oneline -1
+60b2d1e Add(trace): error E1
+=== 2026-12-28T03:23:11Z EXIT 0: rm -rf ~/lora-one && git clone -q https://github.com/Sunhui26yeah/lora-one-torchTPU-run ~/lora-one && git -C ~/lora-one log --oneline -1
+=== 2026-12-28T03:23:11Z STEP: rm -rf ~/venv_lora_gpu && ~/.local/bin/uv venv --python 3.11 ~/venv_lora_gpu
+Using CPython 3.11.18
+Creating virtual environment at: venv_lora_gpu
+Activate with: source venv_lora_gpu/bin/activate
+=== 2026-12-28T03:23:11Z EXIT 0: rm -rf ~/venv_lora_gpu && ~/.local/bin/uv venv --python 3.11 ~/venv_lora_gpu
+=== 2026-12-28T03:23:11Z STEP: grep -v -E '^(flash-attn|huggingface-cli)==' ~/lora-one/requirements.txt > ~/req_gpu.txt && ~/.local/bin/uv pip install --python ~/venv_lora_gpu/bin/python pip -r ~/req_gpu.txt 2>&1 | tail -15
+ + triton==2.3.0
+ + typer==0.12.3
+ + typing-extensions==4.11.0
+ + tzdata==2024.1
+ + ujson==5.9.0
+ + urllib3==2.2.1
+ + uvicorn==0.29.0
+ + uvloop==0.19.0
+ + wandb==0.17.0
+ + watchfiles==0.21.0
+ + wavedrom==2.0.3.post3
+ + wcwidth==0.2.13
+ + websockets==12.0
+ + xxhash==3.4.1
+ + yarl==1.9.4
+=== 2026-12-28T03:23:36Z EXIT 0: grep -v -E '^(flash-attn|huggingface-cli)==' ~/lora-one/requirements.txt > ~/req_gpu.txt && ~/.local/bin/uv pip install --python ~/venv_lora_gpu/bin/python pip -r ~/req_gpu.txt 2>&1 | tail -15
+=== 2026-12-28T03:23:36Z STEP: ~/venv_lora_gpu/bin/python -c 'import torch,transformers,datasets,peft,hydra,accelerate;print(torch.__version__,torch.cuda.is_available(),torch.cuda.get_device_name(0),transformers.__version__,datasets.__version__,peft.__version__,accelerate.__version__)'
+2.3.0+cu121 True NVIDIA L4 4.40.2 2.19.1 0.10.0 0.30.1
+=== 2026-12-28T03:23:47Z EXIT 0: ~/venv_lora_gpu/bin/python -c 'import torch,transformers,datasets,peft,hydra,accelerate;print(torch.__version__,torch.cuda.is_available(),torch.cuda.get_device_name(0),transformers.__version__,datasets.__version__,peft.__version__,accelerate.__version__)'
+=== 2026-12-28T03:23:47Z STEP: cd ~/lora-one && WANDB_MODE=offline ~/venv_lora_gpu/bin/python -c 'from data import load_mrpc; a,b,c=load_mrpc(); print(len(a),len(b)); print(a[0])'
+Downloading data:   0%|          | 0.00/649k [00:00<?, ?B/s]Downloading data: 100%|██████████| 649k/649k [00:00<00:00, 1.60MB/s]Downloading data: 100%|██████████| 649k/649k [00:00<00:00, 1.60MB/s]
+Downloading data:   0%|          | 0.00/75.7k [00:00<?, ?B/s]Downloading data: 100%|██████████| 75.7k/75.7k [00:00<00:00, 271kB/s]Downloading data: 100%|██████████| 75.7k/75.7k [00:00<00:00, 271kB/s]
+Downloading data:   0%|          | 0.00/308k [00:00<?, ?B/s]Downloading data: 100%|██████████| 308k/308k [00:00<00:00, 1.46MB/s]Downloading data: 100%|██████████| 308k/308k [00:00<00:00, 1.46MB/s]
+Generating train split:   0%|          | 0/3668 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 3668/3668 [00:00<00:00, 404562.61 examples/s]
+Generating validation split:   0%|          | 0/408 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 408/408 [00:00<00:00, 226629.06 examples/s]
+Generating test split:   0%|          | 0/1725 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1725/1725 [00:00<00:00, 549034.33 examples/s]
+Map:   0%|          | 0/3668 [00:00<?, ? examples/s]Map:  37%|███▋      | 1373/3668 [00:00<00:00, 13628.28 examples/s]Map:  82%|████████▏ | 3000/3668 [00:00<00:00, 14794.33 examples/s]Map: 100%|██████████| 3668/3668 [00:00<00:00, 14753.44 examples/s]
+Map:   0%|          | 0/408 [00:00<?, ? examples/s]Map: 100%|██████████| 408/408 [00:00<00:00, 13903.66 examples/s]
+Map:   0%|          | 0/1725 [00:00<?, ? examples/s]Map:  95%|█████████▌| 1643/1725 [00:00<00:00, 16321.80 examples/s]Map: 100%|██████████| 1725/1725 [00:00<00:00, 15444.89 examples/s]
+3668 408
+{'sentence1': 'Amrozi accused his brother , whom he called " the witness " , of deliberately distorting his evidence .', 'sentence2': 'Referring to him as only " the witness " , Amrozi accused his brother of deliberately distorting his evidence .', 'label': 1, 'idx': 0, 'x': 'classify the semantic similarity of the text: Amrozi accused his brother , whom he called " the witness " , of deliberately distorting his evidence .\nReferring to him as only " the witness " , Amrozi accused his brother of deliberately distorting his evidence .\nresult: ', 'y': 'equivalent'}
+=== 2026-12-28T03:23:53Z EXIT 0: cd ~/lora-one && WANDB_MODE=offline ~/venv_lora_gpu/bin/python -c 'from data import load_mrpc; a,b,c=load_mrpc(); print(len(a),len(b)); print(a[0])'
+=== 2026-12-28T03:23:53Z STEP: cd ~/lora-one && ~/venv_lora_gpu/bin/python -c 'from transformers import AutoModelForSeq2SeqLM, AutoTokenizer; AutoTokenizer.from_pretrained("t5-base"); m=AutoModelForSeq2SeqLM.from_pretrained("t5-base"); print(sum(p.numel() for p in m.parameters()))'
+/home/<user>/venv_lora_gpu/lib/python3.11/site-packages/huggingface_hub/file_download.py:1132: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+/home/<user>/venv_lora_gpu/lib/python3.11/site-packages/huggingface_hub/file_download.py:1132: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+222903552
+=== 2026-12-28T03:24:03Z EXIT 0: cd ~/lora-one && ~/venv_lora_gpu/bin/python -c 'from transformers import AutoModelForSeq2SeqLM, AutoTokenizer; AutoTokenizer.from_pretrained("t5-base"); m=AutoModelForSeq2SeqLM.from_pretrained("t5-base"); print(sum(p.numel() for p in m.parameters()))'
+=== 2026-12-28T03:24:03Z STEP: ~/venv_lora_gpu/bin/pip freeze > ~/pip_freeze_gpu.txt; wc -l ~/pip_freeze_gpu.txt
+148 /home/<user>/pip_freeze_gpu.txt
+=== 2026-12-28T03:24:04Z EXIT 0: ~/venv_lora_gpu/bin/pip freeze > ~/pip_freeze_gpu.txt; wc -l ~/pip_freeze_gpu.txt
+SETUP_DONE
+
+############ TPU VM issta-v5e1 (us-south1-a), setup try 1 = ATTEMPT 0 (setup), 2026-12-28T03:25Z (FAILED: E4 ray==2.21.0 no py3.12 wheel, E5 torch 2.16 vs torch_tpu 0.3.0); see trace/attempt-0/
+=== 2026-12-28T03:25:41Z STEP: python3 --version; df -h / | tail -1; ls /dev/vfio || true
+Python 3.10.12
+/dev/root        97G   27G   71G  28% /
+0
+devices
+vfio
+=== 2026-12-28T03:25:41Z EXIT 0: python3 --version; df -h / | tail -1; ls /dev/vfio || true
+=== 2026-12-28T03:25:41Z STEP: rm -rf ~/lora-one && git clone -q https://github.com/Sunhui26yeah/lora-one-torchTPU-run ~/lora-one && git -C ~/lora-one log --oneline -1
+60b2d1e Add(trace): error E1
+=== 2026-12-28T03:25:45Z EXIT 0: rm -rf ~/lora-one && git clone -q https://github.com/Sunhui26yeah/lora-one-torchTPU-run ~/lora-one && git -C ~/lora-one log --oneline -1
+=== 2026-12-28T03:25:45Z STEP: python3.12 --version || (sudo apt-get update -qq && sudo apt-get install -y -qq python3.12 python3.12-venv) 2>&1 | tail -3
+Python 3.12.16
+=== 2026-12-28T03:25:46Z EXIT 0: python3.12 --version || (sudo apt-get update -qq && sudo apt-get install -y -qq python3.12 python3.12-venv) 2>&1 | tail -3
+=== 2026-12-28T03:25:46Z STEP: rm -rf ~/venv_lora_tpu && python3.12 -m venv ~/venv_lora_tpu && ~/venv_lora_tpu/bin/pip install -q -U pip 2>&1 | tail -2
+=== 2026-12-28T03:26:09Z EXIT 0: rm -rf ~/venv_lora_tpu && python3.12 -m venv ~/venv_lora_tpu && ~/venv_lora_tpu/bin/pip install -q -U pip 2>&1 | tail -2
+=== 2026-12-28T03:26:09Z STEP: ~/venv_lora_tpu/bin/pip install torch_tpu==0.3.0 --extra-index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -3
+Installing collected packages: mpmath, typing-extensions, tensorboard-data-server, sympy, setuptools, pyzmq, psutil, protobuf, pillow, packaging, numpy, networkx, markupsafe, markdown, libtpu, immutabledict, fsspec, frozendict, filelock, absl-py, werkzeug, portpicker, jinja2, grpcio, torch, tensorboard, torch_tpu
+
+Successfully installed absl-py-2.5.1 filelock-4.7.0 frozendict-2.5.1 fsspec-2026.9.0 grpcio-1.86.1 immutabledict-4.3.1 jinja2-3.1.6 libtpu-0.0.55 markdown-3.11.5 markupsafe-3.0.4 mpmath-1.3.0 networkx-3.7 numpy-2.5.5 packaging-26.4 pillow-13.0.0 portpicker-1.6.0 protobuf-7.37.1 psutil-7.2.2 pyzmq-27.3.0 setuptools-84.2.1 sympy-1.14.0 tensorboard-2.22.0 tensorboard-data-server-0.7.2 torch-2.16.0+cpu torch_tpu-0.3.0 typing-extensions-4.16.0 werkzeug-3.1.9
+=== 2026-12-28T03:26:56Z EXIT 0: ~/venv_lora_tpu/bin/pip install torch_tpu==0.3.0 --extra-index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -3
+=== 2026-12-28T03:26:56Z STEP: grep -v -E '^(nvidia-|triton==|torch==|torchvision==|torchaudio==|flash-attn==|huggingface-cli==)' ~/lora-one/requirements.txt > ~/req_tpu.txt && ~/venv_lora_tpu/bin/pip install -r ~/req_tpu.txt --extra-index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -5
+Collecting pyzmq==26.0.3 (from -r /home/<user>/req_tpu.txt (line 89))
+  Downloading pyzmq-26.0.3-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+ERROR: Ignored the following versions that require a different python version: 1.21.2 Requires-Python >=3.7,<3.11; 1.21.3 Requires-Python >=3.7,<3.11; 1.21.4 Requires-Python >=3.7,<3.11; 1.21.5 Requires-Python >=3.7,<3.11; 1.21.6 Requires-Python >=3.7,<3.11
+ERROR: Could not find a version that satisfies the requirement ray==2.21.0 (from versions: 2.31.0, 2.32.0rc0, 2.32.0, 2.33.0, 2.34.0, 2.35.0, 2.36.0, 2.36.1, 2.37.0, 2.38.0, 2.39.0, 2.40.0, 2.41.0, 2.42.0, 2.42.1, 2.43.0, 2.44.0, 2.44.1, 2.45.0, 2.46.0, 2.47.0, 2.47.1, 2.48.0, 2.49.0, 2.49.1, 2.49.2, 2.50.0, 2.50.1, 2.51.0, 2.51.1, 2.51.2, 2.52.0, 2.52.1, 2.53.0, 2.54.0, 2.54.1, 2.55.0, 2.55.1, 2.56.0, 2.56.1, 2.57.0, 2.57.1, 2.57.2, 2.58.0, 2.58.1, 2.58.2, 2.59.0, 2.59.1, 2.59.2, 2.60.0, 2.60.1, 2.61.0)
+ERROR: No matching distribution found for ray==2.21.0
+=== 2026-12-28T03:27:19Z EXIT 1: grep -v -E '^(nvidia-|triton==|torch==|torchvision==|torchaudio==|flash-attn==|huggingface-cli==)' ~/lora-one/requirements.txt > ~/req_tpu.txt && ~/venv_lora_tpu/bin/pip install -r ~/req_tpu.txt --extra-index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -5
+=== 2026-12-28T03:27:19Z STEP: ~/venv_lora_tpu/bin/python -c 'import torch, torch_tpu, transformers, datasets, peft, accelerate; t=torch.ones(2,device="tpu"); print(torch.__version__, (t*2).cpu(), transformers.__version__, datasets.__version__, peft.__version__, accelerate.__version__)'
+Traceback (most recent call last):
+  File "/home/<user>/venv_lora_tpu/lib/python3.12/site-packages/torch/__init__.py", line 3561, in _import_device_backends
+    entrypoint = backend_extension.load()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 205, in load
+    module = import_module(match.group('module'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1310, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/<user>/venv_lora_tpu/lib/python3.12/site-packages/torch_tpu/__init__.py", line 35, in <module>
+    from torch_tpu import _loader as _  # pylint: disable=g-import-not-at-top  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/venv_lora_tpu/lib/python3.12/site-packages/torch_tpu/_loader.py", line 45, in <module>
+    from torch_tpu._internal import env
+  File "/home/<user>/venv_lora_tpu/lib/python3.12/site-packages/torch_tpu/_versioned_so_loader.py", line 213, in create_module
+    return self._real_loader.create_module(spec)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: /home/<user>/venv_lora_tpu/lib/python3.12/site-packages/torch_tpu/_internal/../csrc/common/glue_2_15_0/libpywrap_2_15_0_common.so: undefined symbol: _ZNK4c10d4Work16getCompletionKeyEv
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/<user>/venv_lora_tpu/lib/python3.12/site-packages/torch/__init__.py", line 3608, in <module>
+    _import_device_backends()
+  File "/home/<user>/venv_lora_tpu/lib/python3.12/site-packages/torch/__init__.py", line 3565, in _import_device_backends
+    raise RuntimeError(
+RuntimeError: Failed to load the backend extension: torch_tpu. You can disable extension auto-loading with TORCH_DEVICE_BACKEND_AUTOLOAD=0.
+=== 2026-12-28T03:27:25Z EXIT 1: ~/venv_lora_tpu/bin/python -c 'import torch, torch_tpu, transformers, datasets, peft, accelerate; t=torch.ones(2,device="tpu"); print(torch.__version__, (t*2).cpu(), transformers.__version__, datasets.__version__, peft.__version__, accelerate.__version__)'
+=== 2026-12-28T03:27:25Z STEP: cd ~/lora-one && ~/venv_lora_tpu/bin/python -c 'from data import load_mrpc; a,b,c=load_mrpc(); print(len(a),len(b))'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/<user>/lora-one/data.py", line 1, in <module>
+    from datasets import load_dataset, Dataset
+ModuleNotFoundError: No module named 'datasets'
+=== 2026-12-28T03:27:25Z EXIT 1: cd ~/lora-one && ~/venv_lora_tpu/bin/python -c 'from data import load_mrpc; a,b,c=load_mrpc(); print(len(a),len(b))'
+=== 2026-12-28T03:27:25Z STEP: ~/venv_lora_tpu/bin/python -c 'from transformers import AutoModelForSeq2SeqLM, AutoTokenizer; AutoTokenizer.from_pretrained("t5-base"); m=AutoModelForSeq2SeqLM.from_pretrained("t5-base"); print(sum(p.numel() for p in m.parameters()))'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'transformers'
+=== 2026-12-28T03:27:25Z EXIT 1: ~/venv_lora_tpu/bin/python -c 'from transformers import AutoModelForSeq2SeqLM, AutoTokenizer; AutoTokenizer.from_pretrained("t5-base"); m=AutoModelForSeq2SeqLM.from_pretrained("t5-base"); print(sum(p.numel() for p in m.parameters()))'
+SETUP_DONE
+
+############ TPU VM: full output of the failed requirements install of attempt 0 (re-run by hand, 2026-12-28T03:28Z)
+Collecting python-dateutil==2.9.0.post0 (from -r /home/<user>/req_tpu.txt (line 84))
+  Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+Collecting python-dotenv==1.0.1 (from -r /home/<user>/req_tpu.txt (line 85))
+  Using cached python_dotenv-1.0.1-py3-none-any.whl.metadata (23 kB)
+Collecting python-multipart==0.0.9 (from -r /home/<user>/req_tpu.txt (line 86))
+  Using cached python_multipart-0.0.9-py3-none-any.whl.metadata (2.5 kB)
+Collecting pytz==2024.1 (from -r /home/<user>/req_tpu.txt (line 87))
+  Using cached pytz-2024.1-py2.py3-none-any.whl.metadata (22 kB)
+Collecting PyYAML==6.0.1 (from -r /home/<user>/req_tpu.txt (line 88))
+  Using cached PyYAML-6.0.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+Collecting pyzmq==26.0.3 (from -r /home/<user>/req_tpu.txt (line 89))
+  Using cached pyzmq-26.0.3-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+ERROR: Ignored the following versions that require a different python version: 1.21.2 Requires-Python >=3.7,<3.11; 1.21.3 Requires-Python >=3.7,<3.11; 1.21.4 Requires-Python >=3.7,<3.11; 1.21.5 Requires-Python >=3.7,<3.11; 1.21.6 Requires-Python >=3.7,<3.11
+ERROR: Could not find a version that satisfies the requirement ray==2.21.0 (from versions: 2.31.0, 2.32.0rc0, 2.32.0, 2.33.0, 2.34.0, 2.35.0, 2.36.0, 2.36.1, 2.37.0, 2.38.0, 2.39.0, 2.40.0, 2.41.0, 2.42.0, 2.42.1, 2.43.0, 2.44.0, 2.44.1, 2.45.0, 2.46.0, 2.47.0, 2.47.1, 2.48.0, 2.49.0, 2.49.1, 2.49.2, 2.50.0, 2.50.1, 2.51.0, 2.51.1, 2.51.2, 2.52.0, 2.52.1, 2.53.0, 2.54.0, 2.54.1, 2.55.0, 2.55.1, 2.56.0, 2.56.1, 2.57.0, 2.57.1, 2.57.2, 2.58.0, 2.58.1, 2.58.2, 2.59.0, 2.59.1, 2.59.2, 2.60.0, 2.60.1, 2.61.0)
+ERROR: No matching distribution found for ray==2.21.0
+
+############ TPU VM: resolution checks (pip install --dry-run), 2026-12-28T03:29-03:31Z
+--- dry run 1 (ray dropped): FAILED E6 numpy>=2
+  Using cached yarl-1.9.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (31 kB)
+ERROR: Cannot install numpy==1.26.4 and torch-tpu==0.3.0 because these package versions have conflicting dependencies.
+
+The conflict is caused by:
+    The user requested numpy==1.26.4
+    torch-tpu 0.3.0 depends on numpy>=2
+
+Additionally, some packages in these conflicts have no matching distributions available for your environment:
+    numpy
+
+To fix this you could try to:
+1. loosen the range of package versions you've specified
+2. remove package versions to allow pip to attempt to solve the dependency conflict
+
+ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+--- dry run 2 (numpy pin dropped): FAILED E7 pyzmq>=27
+Requirement already satisfied: immutabledict>=4 in ./venv_lora_tpu/lib/python3.12/site-packages (from torch_tpu==0.3.0) (4.3.1)
+ERROR: Cannot install pyzmq==26.0.3 and torch-tpu==0.3.0 because these package versions have conflicting dependencies.
+
+The conflict is caused by:
+    The user requested pyzmq==26.0.3
+    torch-tpu 0.3.0 depends on pyzmq>=27
+
+Additionally, some packages in these conflicts have no matching distributions available for your environment:
+    pyzmq
+
+To fix this you could try to:
+1. loosen the range of package versions you've specified
+2. remove package versions to allow pip to attempt to solve the dependency conflict
+
+ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+--- dry run 3 (numpy, pyzmq, typing_extensions, sympy pins dropped): OK
+Requirement already satisfied: tensorboard-data-server<0.8.0,>=0.7.0 in ./venv_lora_tpu/lib/python3.12/site-packages (from tensorboard>=2.20->torch_tpu==0.3.0) (0.7.2)
+Requirement already satisfied: werkzeug>=1.0.1 in ./venv_lora_tpu/lib/python3.12/site-packages (from tensorboard>=2.20->torch_tpu==0.3.0) (3.1.9)
+Would install GitPython-3.1.43 Jinja2-3.1.4 MarkupSafe-2.1.5 PyYAML-6.0.1 Pygments-2.18.0 accelerate-0.30.1 aiohttp-3.9.5 aiosignal-1.3.1 annotated-types-0.6.0 anthropic-0.25.8 antlr4-python3-runtime-4.9.3 anyio-4.3.0 asttokens-2.4.1 attrs-23.2.0 cachetools-5.3.3 calflops-0.2.9 certifi-2024.2.2 charset-normalizer-3.3.2 click-8.1.7 comm-0.2.2 datasets-2.19.1 debugpy-1.8.1 decorator-5.1.1 dill-0.3.8 distro-1.9.0 dnspython-2.6.1 docker-pycreds-0.4.0 einops-0.8.0 email_validator-2.1.1 executing-2.0.1 fastapi-0.111.0 fastapi-cli-0.0.3 filelock-3.14.0 fire-0.6.0 frozenlist-1.4.1 fsspec-2024.3.1 gitdb-4.0.11 h11-0.14.0 httpcore-1.0.5 httptools-0.6.1 httpx-0.27.0 huggingface-hub-0.23.0 hydra-core-1.3.2 idna-3.7 ipykernel-6.29.4 ipython-8.24.0 jedi-0.19.1 jsonschema-4.22.0 jsonschema-specifications-2023.12.1 jupyter_client-8.6.1 jupyter_core-5.7.2 markdown-it-py-3.0.0 markdown2-2.4.13 matplotlib-inline-0.1.7 mdurl-0.1.2 msgpack-1.0.8 multidict-6.0.5 multiprocess-0.70.16 nest-asyncio-1.6.0 networkx-3.3 nh3-0.2.17 ninja-1.11.1.1 numpy-2.2.6 nvidia-ml-py-12.535.161 nvitop-1.3.2 omegaconf-2.3.0 openai-0.28.1 orjson-3.10.3 packaging-24.0 pandas-2.2.2 parso-0.8.4 peft-0.10.0 pexpect-4.9.0 pillow-10.3.0 platformdirs-4.2.1 prompt-toolkit-3.0.43 protobuf-4.25.3 psutil-5.9.8 ptyprocess-0.7.0 pure-eval-0.2.2 pyarrow-16.0.0 pyarrow-hotfix-0.6 pydantic-2.7.1 pydantic_core-2.18.2 python-dateutil-2.9.0.post0 python-dotenv-1.0.1 python-multipart-0.0.9 pytz-2024.1 referencing-0.35.1 regex-2024.5.10 requests-2.31.0 rich-13.7.1 rpds-py-0.18.1 safetensors-0.4.3 scipy-1.13.0 sentencepiece-0.2.0 sentry-sdk-2.1.1 setproctitle-1.3.3 shellingham-1.5.4 shortuuid-1.0.13 six-1.16.0 smmap-5.0.1 sniffio-1.3.1 stack-data-0.6.3 starlette-0.37.2 svgwrite-1.4.3 tensorboard-2.20.0 termcolor-2.4.0 tiktoken-0.6.0 tokenizers-0.19.1 torch-2.15.0+cpu torchprofile-0.0.4 torchvision-0.29.2+cpu tornado-6.4 tqdm-4.66.4 traitlets-5.14.3 transformers-4.40.2 typer-0.12.3 tzdata-2024.1 ujson-5.9.0 urllib3-2.2.1 uvicorn-0.29.0 uvloop-0.19.0 wandb-0.17.0 watchfiles-0.21.0 wavedrom-2.0.3.post3 wcwidth-0.2.13 websockets-12.0 xxhash-3.4.1 yarl-1.9.4
+
+############ TPU VM issta-v5e1, setup try 2, 2026-12-28T03:32Z (OK)
+# script> #!/bin/bash
+# script> # TPU VM setup (issta-v5e1): fresh Python 3.12 venv with TorchTPU 0.3.0 + the original code's non-CUDA requirements.
+# script> step() { echo "=== $(date -u +%FT%TZ) STEP: $*"; bash -o pipefail -c "$*"; ec=$?; echo "=== $(date -u +%FT%TZ) EXIT $ec: $*"; return $ec; }
+# script> cd ~
+# script> step "python3 --version; df -h / | tail -1; ls /dev/vfio || true"
+# script> step "rm -rf ~/lora-one && git clone -q https://github.com/Sunhui26yeah/lora-one-torchTPU-run ~/lora-one && git -C ~/lora-one log --oneline -1"
+# script> step "python3.12 --version || (sudo apt-get update -qq && sudo apt-get install -y -qq python3.12 python3.12-venv) 2>&1 | tail -3"
+# script> step "rm -rf ~/venv_lora_tpu && python3.12 -m venv ~/venv_lora_tpu && ~/venv_lora_tpu/bin/pip install -q -U pip 2>&1 | tail -2"
+# script> step "~/venv_lora_tpu/bin/pip install 'torch==2.15.*' torch_tpu==0.3.0 --extra-index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -3"
+# script> # drop CUDA-only packages and the torch pins (TorchTPU brings torch 2.15, E5); flash-attn (CUDA build, Llama path only); huggingface-cli==0.1 (not on PyPI, E1); ray==2.21.0 (no py3.12 wheel, not imported, E4); numpy/pyzmq/typing_extensions/sympy pins conflict with torch_tpu/torch requirements (E6, E7)
+# script> step "grep -v -E '^(nvidia-|triton==|torch==|torchvision==|torchaudio==|flash-attn==|huggingface-cli==|ray==|numpy==|pyzmq==|typing_extensions==|sympy==)' ~/lora-one/requirements.txt > ~/req_tpu.txt && ~/venv_lora_tpu/bin/pip install 'torch==2.15.*' torch_tpu==0.3.0 -r ~/req_tpu.txt --extra-index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -5"
+# script> step "~/venv_lora_tpu/bin/python -c 'import torch, torch_tpu, transformers, datasets, peft, accelerate; t=torch.ones(2,device=\"tpu\"); print(torch.__version__, (t*2).cpu(), transformers.__version__, datasets.__version__, peft.__version__, accelerate.__version__)'"
+# script> step "cd ~/lora-one && ~/venv_lora_tpu/bin/python -c 'from data import load_mrpc; a,b,c=load_mrpc(); print(len(a),len(b))'"
+# script> step "~/venv_lora_tpu/bin/python -c 'from transformers import AutoModelForSeq2SeqLM, AutoTokenizer; AutoTokenizer.from_pretrained(\"t5-base\"); m=AutoModelForSeq2SeqLM.from_pretrained(\"t5-base\"); print(sum(p.numel() for p in m.parameters()))'"
+# script> step "~/venv_lora_tpu/bin/pip freeze > ~/pip_freeze_tpu.txt; wc -l ~/pip_freeze_tpu.txt"
+# script> echo SETUP_DONE
+=== 2026-12-28T03:32:22Z STEP: python3 --version; df -h / | tail -1; ls /dev/vfio || true
+Python 3.10.12
+/dev/root        97G   29G   69G  30% /
+0
+devices
+vfio
+=== 2026-12-28T03:32:22Z EXIT 0: python3 --version; df -h / | tail -1; ls /dev/vfio || true
+=== 2026-12-28T03:32:22Z STEP: rm -rf ~/lora-one && git clone -q https://github.com/Sunhui26yeah/lora-one-torchTPU-run ~/lora-one && git -C ~/lora-one log --oneline -1
+9e3ae81 Add(trace): error E7
+=== 2026-12-28T03:32:23Z EXIT 0: rm -rf ~/lora-one && git clone -q https://github.com/Sunhui26yeah/lora-one-torchTPU-run ~/lora-one && git -C ~/lora-one log --oneline -1
+=== 2026-12-28T03:32:23Z STEP: python3.12 --version || (sudo apt-get update -qq && sudo apt-get install -y -qq python3.12 python3.12-venv) 2>&1 | tail -3
+Python 3.12.16
+=== 2026-12-28T03:32:23Z EXIT 0: python3.12 --version || (sudo apt-get update -qq && sudo apt-get install -y -qq python3.12 python3.12-venv) 2>&1 | tail -3
+=== 2026-12-28T03:32:23Z STEP: rm -rf ~/venv_lora_tpu && python3.12 -m venv ~/venv_lora_tpu && ~/venv_lora_tpu/bin/pip install -q -U pip 2>&1 | tail -2
+=== 2026-12-28T03:32:28Z EXIT 0: rm -rf ~/venv_lora_tpu && python3.12 -m venv ~/venv_lora_tpu && ~/venv_lora_tpu/bin/pip install -q -U pip 2>&1 | tail -2
+=== 2026-12-28T03:32:28Z STEP: ~/venv_lora_tpu/bin/pip install 'torch==2.15.*' torch_tpu==0.3.0 --extra-index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -3
+Installing collected packages: mpmath, typing-extensions, tensorboard-data-server, sympy, setuptools, pyzmq, psutil, protobuf, pillow, packaging, numpy, networkx, markupsafe, markdown, libtpu, immutabledict, fsspec, frozendict, filelock, absl-py, werkzeug, portpicker, jinja2, grpcio, torch, tensorboard, torch_tpu
+
+Successfully installed absl-py-2.5.1 filelock-4.7.0 frozendict-2.5.1 fsspec-2026.9.0 grpcio-1.86.1 immutabledict-4.3.1 jinja2-3.1.6 libtpu-0.0.55 markdown-3.11.5 markupsafe-3.0.4 mpmath-1.3.0 networkx-3.7 numpy-2.5.5 packaging-26.4 pillow-13.0.0 portpicker-1.6.0 protobuf-7.37.1 psutil-7.2.2 pyzmq-27.3.0 setuptools-84.2.1 sympy-1.14.0 tensorboard-2.22.0 tensorboard-data-server-0.7.2 torch-2.15.0+cpu torch_tpu-0.3.0 typing-extensions-4.16.0 werkzeug-3.1.9
+=== 2026-12-28T03:33:06Z EXIT 0: ~/venv_lora_tpu/bin/pip install 'torch==2.15.*' torch_tpu==0.3.0 --extra-index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -3
+=== 2026-12-28T03:33:06Z STEP: grep -v -E '^(nvidia-|triton==|torch==|torchvision==|torchaudio==|flash-attn==|huggingface-cli==|ray==|numpy==|pyzmq==|typing_extensions==|sympy==)' ~/lora-one/requirements.txt > ~/req_tpu.txt && ~/venv_lora_tpu/bin/pip install 'torch==2.15.*' torch_tpu==0.3.0 -r ~/req_tpu.txt --extra-index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -5
+    Found existing installation: tensorboard 2.22.0
+    Uninstalling tensorboard-2.22.0:
+      Successfully uninstalled tensorboard-2.22.0
+
+Successfully installed GitPython-3.1.43 Jinja2-3.1.4 MarkupSafe-2.1.5 PyYAML-6.0.1 Pygments-2.18.0 accelerate-0.30.1 aiohttp-3.9.5 aiosignal-1.3.1 annotated-types-0.6.0 anthropic-0.25.8 antlr4-python3-runtime-4.9.3 anyio-4.3.0 asttokens-2.4.1 attrs-23.2.0 cachetools-5.3.3 calflops-0.2.9 certifi-2024.2.2 charset-normalizer-3.3.2 click-8.1.7 comm-0.2.2 datasets-2.19.1 debugpy-1.8.1 decorator-5.1.1 dill-0.3.8 distro-1.9.0 dnspython-2.6.1 docker-pycreds-0.4.0 einops-0.8.0 email_validator-2.1.1 executing-2.0.1 fastapi-0.111.0 fastapi-cli-0.0.3 filelock-3.14.0 fire-0.6.0 frozenlist-1.4.1 fsspec-2024.3.1 gitdb-4.0.11 h11-0.14.0 httpcore-1.0.5 httptools-0.6.1 httpx-0.27.0 huggingface-hub-0.23.0 hydra-core-1.3.2 idna-3.7 ipykernel-6.29.4 ipython-8.24.0 jedi-0.19.1 jsonschema-4.22.0 jsonschema-specifications-2023.12.1 jupyter_client-8.6.1 jupyter_core-5.7.2 markdown-it-py-3.0.0 markdown2-2.4.13 matplotlib-inline-0.1.7 mdurl-0.1.2 msgpack-1.0.8 multidict-6.0.5 multiprocess-0.70.16 nest-asyncio-1.6.0 networkx-3.3 nh3-0.2.17 ninja-1.11.1.1 numpy-2.2.6 nvidia-ml-py-12.535.161 nvitop-1.3.2 omegaconf-2.3.0 openai-0.28.1 orjson-3.10.3 packaging-24.0 pandas-2.2.2 parso-0.8.4 peft-0.10.0 pexpect-4.9.0 pillow-10.3.0 platformdirs-4.2.1 prompt-toolkit-3.0.43 protobuf-4.25.3 psutil-5.9.8 ptyprocess-0.7.0 pure-eval-0.2.2 pyarrow-16.0.0 pyarrow-hotfix-0.6 pydantic-2.7.1 pydantic_core-2.18.2 python-dateutil-2.9.0.post0 python-dotenv-1.0.1 python-multipart-0.0.9 pytz-2024.1 referencing-0.35.1 regex-2024.5.10 requests-2.31.0 rich-13.7.1 rpds-py-0.18.1 safetensors-0.4.3 scipy-1.13.0 sentencepiece-0.2.0 sentry-sdk-2.1.1 setproctitle-1.3.3 shellingham-1.5.4 shortuuid-1.0.13 six-1.16.0 smmap-5.0.1 sniffio-1.3.1 stack-data-0.6.3 starlette-0.37.2 svgwrite-1.4.3 tensorboard-2.20.0 termcolor-2.4.0 tiktoken-0.6.0 tokenizers-0.19.1 torchprofile-0.0.4 torchvision-0.29.2+cpu tornado-6.4 tqdm-4.66.4 traitlets-5.14.3 transformers-4.40.2 typer-0.12.3 tzdata-2024.1 ujson-5.9.0 urllib3-2.2.1 uvicorn-0.29.0 uvloop-0.19.0 wandb-0.17.0 watchfiles-0.21.0 wavedrom-2.0.3.post3 wcwidth-0.2.13 websockets-12.0 xxhash-3.4.1 yarl-1.9.4
+=== 2026-12-28T03:34:09Z EXIT 0: grep -v -E '^(nvidia-|triton==|torch==|torchvision==|torchaudio==|flash-attn==|huggingface-cli==|ray==|numpy==|pyzmq==|typing_extensions==|sympy==)' ~/lora-one/requirements.txt > ~/req_tpu.txt && ~/venv_lora_tpu/bin/pip install 'torch==2.15.*' torch_tpu==0.3.0 -r ~/req_tpu.txt --extra-index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -5
+=== 2026-12-28T03:34:09Z STEP: ~/venv_lora_tpu/bin/python -c 'import torch, torch_tpu, transformers, datasets, peft, accelerate; t=torch.ones(2,device="tpu"); print(torch.__version__, (t*2).cpu(), transformers.__version__, datasets.__version__, peft.__version__, accelerate.__version__)'
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798428852.146973    4045 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/<user>/venv_lora_tpu/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798428853.576364    4045 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798428853.577926    4045 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+I0000 00:00:1798428854.741286    4045 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.120. The framework PJRT API version is 0.117.
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[10.206.0.3:8471]
+I0000 00:00:1798428855.147647    4045 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+I0000 00:00:1798428855.159922    4210 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1798428855.159941    4210 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1798428856.405045    4045 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1798428856.405075    4045 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=2
+num_cache_hits=0 {0.0%}
+num_compilations=2
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
+2.15.0+cpu tensor([2., 2.]) 4.40.2 2.19.1 0.10.0 0.30.1
+=== 2026-12-28T03:34:18Z EXIT 0: ~/venv_lora_tpu/bin/python -c 'import torch, torch_tpu, transformers, datasets, peft, accelerate; t=torch.ones(2,device="tpu"); print(torch.__version__, (t*2).cpu(), transformers.__version__, datasets.__version__, peft.__version__, accelerate.__version__)'
+=== 2026-12-28T03:34:18Z STEP: cd ~/lora-one && ~/venv_lora_tpu/bin/python -c 'from data import load_mrpc; a,b,c=load_mrpc(); print(len(a),len(b))'
+Map:   0%|          | 0/3668 [00:00<?, ? examples/s]Map:  50%|█████     | 1836/3668 [00:00<00:00, 18244.40 examples/s]Map: 100%|██████████| 3668/3668 [00:00<00:00, 18090.82 examples/s]Map: 100%|██████████| 3668/3668 [00:00<00:00, 18008.66 examples/s]
+Map:   0%|          | 0/408 [00:00<?, ? examples/s]Map: 100%|██████████| 408/408 [00:00<00:00, 16714.29 examples/s]
+Map:   0%|          | 0/1725 [00:00<?, ? examples/s]Map: 100%|██████████| 1725/1725 [00:00<00:00, 18396.96 examples/s]
+3668 408
+=== 2026-12-28T03:34:22Z EXIT 0: cd ~/lora-one && ~/venv_lora_tpu/bin/python -c 'from data import load_mrpc; a,b,c=load_mrpc(); print(len(a),len(b))'
+=== 2026-12-28T03:34:22Z STEP: ~/venv_lora_tpu/bin/python -c 'from transformers import AutoModelForSeq2SeqLM, AutoTokenizer; AutoTokenizer.from_pretrained("t5-base"); m=AutoModelForSeq2SeqLM.from_pretrained("t5-base"); print(sum(p.numel() for p in m.parameters()))'
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798428864.775945    4352 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/<user>/venv_lora_tpu/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798428865.887269    4352 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798428865.888808    4352 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+/home/<user>/venv_lora_tpu/lib/python3.12/site-packages/huggingface_hub/file_download.py:1132: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+/home/<user>/venv_lora_tpu/lib/python3.12/site-packages/huggingface_hub/file_download.py:1132: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+222903552
+=== 2026-12-28T03:34:40Z EXIT 0: ~/venv_lora_tpu/bin/python -c 'from transformers import AutoModelForSeq2SeqLM, AutoTokenizer; AutoTokenizer.from_pretrained("t5-base"); m=AutoModelForSeq2SeqLM.from_pretrained("t5-base"); print(sum(p.numel() for p in m.parameters()))'
+=== 2026-12-28T03:34:40Z STEP: ~/venv_lora_tpu/bin/pip freeze > ~/pip_freeze_tpu.txt; wc -l ~/pip_freeze_tpu.txt
+145 /home/<user>/pip_freeze_tpu.txt
+=== 2026-12-28T03:34:40Z EXIT 0: ~/venv_lora_tpu/bin/pip freeze > ~/pip_freeze_tpu.txt; wc -l ~/pip_freeze_tpu.txt
+SETUP_DONE

@@ -62,8 +62,12 @@ reads (the values equal Table 10 and the README default). `WANDB_MODE=offline` i
 `wandb.init(entity="xxx")`; it changes no computation. The paper does not list the chosen per-task learning rate for LoRA-One on
 T5 (only the grid {1e-3, 5e-4, 2e-4, 1e-4}); I keep the repository default 1e-4.
 
-**Smoke caps** (both GPU and TPU smoke runs, same seed 42): `model.epochs=0.5 model.eval_epochs=0.5`, i.e. 58 optimiser steps
-(≥ 50), one evaluation at step 57, the end-of-epoch checkpoint and the final adapter save. Everything else is unchanged.
+**Smoke caps** (both GPU and TPU smoke runs, same seed 42): `model.epochs=0.99`, i.e. `ceil(0.99 × 115) = 114` optimiser
+steps (≥ 50), the one evaluation at step 114 and the end-of-epoch checkpoint, plus the final adapter save. Everything else is
+unchanged. *Amended 2026-12-28 03:36 UTC, before any TPU run:* the first choice `model.epochs=0.5 model.eval_epochs=0.5` (58
+steps) crashed on the GPU ([E8] #9) because the code uses `eval_epochs` as the Trainer's `save_total_limit`, which must be an
+integer; with an integer `eval_epochs` the first evaluation is at step `3668 // 32 = 114`, so 0.99 epochs is the only cap that
+still exercises the evaluation and the checkpoint save. The full run is short (115 steps), so the smoke is nearly as long.
 
 ## Consistency criteria (Part A.3), fixed before the first TPU run
 
@@ -81,11 +85,11 @@ the same seed, the data order and LoRA-One initial subspace are the same, so the
 | F4 | Mean training loss over all 115 steps | relative diff ≤ **5 %** | Checks the whole training trajectory (Figure 1-style convergence claim), allowing small float drift. |
 | F5 | Health | both runs: 115 steps, the evaluation ran, no NaN/Inf loss, final adapter checkpoint saved | Part A.1. |
 
-**Smoke check (looser; 58 steps):**
+**Smoke check (looser; 114 steps):**
 
 | ID | Metric | Threshold |
 |---|---|---|
-| S1 | validation accuracy at step 57 | abs(TPU − GPU) ≤ 3.0 pp |
+| S1 | validation accuracy at step 114 | abs(TPU − GPU) ≤ 3.0 pp |
 | S2 | training loss at step 1 | relative diff ≤ 2 % |
-| S3 | mean training loss over the 58 steps | relative diff ≤ 10 % |
-| S4 | health | 58 steps, evaluation ran, no NaN/Inf, checkpoint saved |
+| S3 | mean training loss over the 114 steps | relative diff ≤ 10 % |
+| S4 | health | 114 steps, evaluation ran, no NaN/Inf, adapter checkpoint saved |

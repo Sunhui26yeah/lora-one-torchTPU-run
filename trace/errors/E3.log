@@ -1,0 +1,7 @@
+===== occurrence 1 at 2026-12-28T03:26:57Z =====
+$ tools/gpu_launch.sh smoke
+(mkdir -p ~/runs/gpu_smoke; scp command.sh issta-g2:runs/gpu_smoke/command.sh;
+ ssh: cd ~/runs/gpu_smoke && test ! -f start_utc && (launch...); sleep 1; cat start_utc)
+2026-12-27T05:17:43Z
+# The printed start time belongs to the earlier project's run in the same directory: the guard `test ! -f start_utc`
+# was false, so the run was NOT launched, and the scp overwrote the earlier project's command.sh copy (restored at 03:29Z).

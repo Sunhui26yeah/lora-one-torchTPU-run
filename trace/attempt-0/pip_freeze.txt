@@ -1,0 +1,1 @@
+# pip freeze of the broken attempt-0 venv is not available: the setup re-run (rm -rf ~/venv_lora_tpu) replaced it. The torch_tpu install step had installed torch 2.16.0+cpu, torch_tpu 0.3.0, libtpu 0.0.55, numpy 2.5.5 (see run.log); the requirements install aborted (E4).

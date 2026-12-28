@@ -1,0 +1,21 @@
+{
+ "attempt": 0,
+ "type": "setup",
+ "sha": "c918477",
+ "branch": null,
+ "pr": null,
+ "start_utc": "2026-12-28T03:25:41Z",
+ "end_utc": "2026-12-28T03:27:25Z",
+ "exit_code": 1,
+ "wall_time_s": 104.0,
+ "consistency": {},
+ "consistent": "not applicable",
+ "error_first_line": "ERROR: Could not find a version that satisfies the requirement ray==2.21.0",
+ "fixes_issue": null,
+ "opened_issue": "#6",
+ "error_issues": [
+  "#4 [E4]",
+  "#5 [E5]"
+ ],
+ "note": "setup attempt; fix changed only the install command (no PR)"
+}
